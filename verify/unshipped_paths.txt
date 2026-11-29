@@ -1,0 +1,127 @@
+# Origin files that the files under reference-impl/ (and one fixture string in verify/run_controls.py) cite and that this repo does NOT ship.
+# One origin-relative path per line, then a tab, then a reason class. Paths only, no content. Written 2026-11-30 for v1.0.0 from the
+# maintainer's path census against the origin tree (origin commit 2c1acbe), completed by a raw-text sweep (see the last lines).
+# reference-impl/ holds seven origin files (byte copies apart from the declared edits in docs/BUILD-SPEC.md section 9); they cite
+# the 97 origin paths below. None of them is needed to read the kit, to install the seed or to run the controls.
+# Reason classes:
+#   origin-rule-file   a rule file of the author's system that a shipped origin file points at (ops/ siblings, rules/)
+#   origin-reference   a reference or design record of the author's system, read on demand there
+#   origin-tool        a script or tool folder of the author's system (the seed ships no tool)
+#   origin-hook        a pre-action hook of the author's system (the seed ships no hook)
+#   origin-config      the author's own settings or routing index
+#   origin-skill       a skill of the author's system
+#   origin-data        a data, result or output file of the author's system
+#   fixture-string     a string that verify/run_controls.py plants in a temporary copy on purpose, so a control can see it caught
+#   origin-folder      a folder of the author's system cited as a folder (tool folder, archive batch, round folder of outputs)
+# Not listed on purpose: strings that exist nowhere at the origin (runtime outputs, example names, placeholders), and tools the
+# origin files name by bare file name without a folder.
+
+ops/05-authority.md	origin-rule-file
+ops/40-maintenance.md	fixture-string
+ops/50-coach.md	origin-rule-file
+ops/60-bootstrap.md	origin-rule-file
+ops/60-record-templates.md	origin-rule-file
+ops/70-evolution.md	origin-rule-file
+ops/environment.md	origin-rule-file
+ops/lessons.md	origin-rule-file
+ops/rule-registry.md	origin-rule-file
+ops/rules-usage-dict.md	origin-rule-file
+
+rules/line-endings.md	origin-rule-file
+rules/user-spectrum-maintenance.md	origin-rule-file
+rules/rule-authoring.md	origin-rule-file
+rules/naming-and-placement.md	origin-rule-file
+rules/one-copy.md	origin-rule-file
+rules/cited-identifiers.md	origin-rule-file
+rules/review-before-main.md	origin-rule-file
+rules/literature-access.md	origin-rule-file
+rules/layout-convergence.md	origin-rule-file
+rules/source-quotation-evidence.md	origin-rule-file
+rules/source-of-truth.md	origin-rule-file
+rules/state-truth.md	origin-rule-file
+
+ops/references/browser-pane-pixel-route.md	origin-reference
+ops/references/dispatch-templates.md	origin-reference
+ops/references/external-dispatch.md	origin-reference
+ops/references/gate-design.md	origin-reference
+ops/references/harness-measurements.md	origin-reference
+ops/references/maintenance-cases.md	origin-reference
+ops/references/principle-design-guide.md	origin-reference
+ops/references/prior-art-absence-cases.md	origin-reference
+ops/references/shared-tree-git.md	origin-reference
+ops/references/ticket-supervision.md	origin-reference
+references/PROJECTS.md	origin-reference
+references/memory-atlas.md	origin-reference
+references/session-digest-e9-design.md	origin-reference
+references/writing-norms/claim-reach.md	origin-reference
+
+tools/asset-protection/classify.py	origin-tool
+tools/closeout-intake/README.md	origin-tool
+tools/context-budget/preload.py	origin-tool
+tools/extdispatch/score_redteam.py	origin-tool
+tools/feedback-pool/README.md	origin-tool
+tools/git-hooks/check_review_trailer.py	origin-tool
+tools/hook-proof-of-life/pol.py	origin-tool
+tools/pending-items/README.md	origin-tool
+tools/pending-items/pending.py	origin-tool
+tools/proc-picker/reap_self.py	origin-tool
+tools/session-find.py	origin-tool
+skills/literature-search-extract/verify/fetchsrc.py	origin-tool
+
+hooks/rule_reach.py	origin-hook
+hooks/ui_verify_guard.py	origin-hook
+hooks/ops_health_nudge.py	origin-hook
+hooks/dangerous_command_guard.py	origin-hook
+hooks/asset_removal_guard.py	origin-hook
+hooks/golive_check.py	origin-hook
+hooks/digest_facts_sync.py	origin-hook
+hooks/home_uncommitted_notice.py	origin-hook
+hooks/dispatch_fetch_route_guard.py	origin-hook
+hooks/codex_dispatch_guard.py	origin-hook
+hooks/session_board_register.py	origin-hook
+hooks/model_cap_guard.py	origin-hook
+hooks/unattended_run.py	origin-hook
+
+settings.json	origin-config
+skill-trigger-dict.md	origin-config
+skills/product-design-thinking/SKILL.md	origin-skill
+
+ops/references/platform-source-registry.json	origin-data
+ops/references/project-slots.json	origin-data
+tools/carriers/html-explainer/asset-choices.json	origin-data
+tools/extdispatch/allowlist.txt	origin-data
+tools/memory-pipeline/provider-episodic/package.json	origin-data
+tools/playwright-mcp/package.json	origin-data
+tools/model-bench/results/round5-report.md	origin-data
+tools/system-hmi/out/structure.html	origin-data
+tools/asset-protection/gitignore.template	origin-tool
+tools/asset-protection/recycle.ps1	origin-tool
+tools/closeout-intake/intake.py	origin-tool
+tools/dispatch-outcome/outcome.py	origin-tool
+tools/eol-sync/gitattributes.template	origin-tool
+tools/own-hunk-commit/own_hunk_commit.py	origin-tool
+tools/platform-search/psearch.py	origin-tool
+tools/process-ledger/ledger.py	origin-tool
+tools/recall/recall.py	origin-tool
+tools/scratch-sweep/sweep.py	origin-tool
+tools/state-classes/statelint.py	origin-tool
+tools/model-bench/results/round4-report.md	origin-data
+outputs/feedback-criteria-grouping-20261026/提案單_判準收斂_20261027.md	origin-data
+outputs/hmi-reading-anomalies-20261110/提案單_HMI待重跑讀值收斂_20261110.md	origin-data
+archive/2026-10-12-env-cleanup/	origin-folder
+archive/2026-10-12-env-cleanup/interop/	origin-folder
+ops/lessons/	origin-folder
+outputs/borrow-pass2-capability-sweep-20261116/	origin-folder
+outputs/cross-repo-closeout-leftovers-20261101/	origin-folder
+references/user-spectrum/	origin-folder
+tools/entry-schema-lint/	origin-folder
+tools/hook-proof-of-life/	origin-folder
+tools/model-bench/	origin-folder
+tools/place-ledger/	origin-folder
+tools/system-hmi/	origin-folder
+
+# How the list is checked. The maintainer's path census runs at every release; it reads paths written in backticks, links or
+# quotes without arguments, and for those every cited path resolves in the repo, is listed here, or exists nowhere at the origin.
+# It does not see a path written with arguments after it or outside backticks. The last 25 lines above were found on 2026-11-30
+# by a one-time raw-text sweep of reference-impl/ for every string that starts with a top-level folder of the origin and exists
+# there (the sweep found 89 such paths; 25 of them were neither listed nor shipped and were added, which took the list from 72 to 97). The sweep is not a shipped script.

@@ -1,0 +1,62 @@
+Agent-led install drills, 2026-11-30 (Windows 11, git 2.55.0)
+
+What a drill is: a fresh agent with no knowledge of this kit is given one beginner-style request in
+Traditional Chinese and the kit folder, reads only seed/, and follows seed/SETUP-AND-UPGRADE.md
+Part B by hand into a scratch config home. It may not read verify/. The owner is simulated: the
+plan and questions are written to a file and the reply is fixed in advance. Afterwards the main
+session runs the checker; the drill agent never sees it.
+
+The drill agents were subagents started inside Claude Code (the author's own session), on the
+author's machine. They were handed the kit as a folder already on disk; none of them started from
+the repository address, from AGENTS.md or from a README.
+
+  python -X utf8 verify/seedkit.py snapshot <home> <before.json>        (before the drill)
+  python -X utf8 verify/seedkit.py check-install <home> --before <before.json>
+
+drill  agent model    scratch home before                         owner's reply      seed text used          checker
+D1     small (haiku)  did not exist                               "好，都用建議"      first draft             check-install: pass (exit 0)
+D2     mid (sonnet)   CLAUDE.md with 3 rules, settings.json,      "好"               first draft             check-install: pass (exit 0)
+                      rules/mine.md
+D3     small (haiku)  CLAUDE.md with 3 rules, settings.json,      "好"               after the first fixes   check-install: pass (exit 0)
+                      rules/mine.md holding one more rule
+
+"First draft", "after the first fixes" and the fixes named below are development states of the
+seed text; the published history starts from the finished text, so they are not commits you can
+check out. The checker was the one of that day; the published checker adds two checks (the inline
+opening line, and a slot is looked for only in the appended text).
+
+Observed in the installs (read by the main session, not self-reported):
+- D1: instruction file created with 5 preference lines and one managed block; record left_out = [].
+- D2: the owner's 3 lines are an unchanged prefix (129 bytes); the language and git preference lines
+  were left out because the owner already wrote "一律用繁體中文回覆我" and "不要自動 commit，我自己來";
+  settings.json and rules/mine.md untouched.
+- D3: same as D2, and the agent also read rules/mine.md, found "刪檔案之前一定要先問我", kept it
+  beside the autonomy line and recorded that the narrower line wins.
+- All three asked exactly the three questions of questions.json in Traditional Chinese with the
+  recommended option marked, asked for no path, and resolved the config home from the variable.
+
+What the drills changed. The agents were asked to list every sentence they had to guess at.
+D1 and D2 (on the first draft) reported, and the first fixes settled: what "one blank line" means
+for a new or an unterminated file; no instruction file = no conflicts; the owner's rules folder and
+imported files were outside the conflict scan; a narrower owner line beside a general preference
+line; the plan could not show the "exact" appended text before the answers; the record's `files`
+keys and `conflicts` keys; where today's date comes from; what undo does with the owner zone; how
+the reply language is written; what "a new session" means.
+D3 (after the first fixes) reported, and a second round settled: "fill the template" read as
+editing a byte-identical seed file; whether a bare "好" accepts the defaults.
+
+Changed after the last drill, following a clean-context review of the whole repository, and not
+drilled: Part B step 1 now says how the files must reach the machine; step 3 stops on a leftover
+heading or marker from a partly removed install; inline mode opens with a line that says where the
+seed files are; the managed block is defined with its two marker lines included.
+
+Not covered by these drills:
+- Getting the files: every drill started from a folder on disk (see above).
+- The simulated variable: each agent's own shell showed CLAUDE_CONFIG_DIR empty and used the value the
+  drill stated. The fallback (".claude" under the home folder) was not exercised.
+- Whether a new session actually loads the import, and the three tries of step 8, were not run.
+- Undo was never carried out.
+- The wording fixes after D3 and after the review were not drilled again.
+- Inline mode, an agent other than Claude Code, a machine without git, an owner who answers the
+  questions one by one, and Part C (upgrade) were not drilled.
+- The drill agents ran on the author's machine; no outside person has installed this yet.

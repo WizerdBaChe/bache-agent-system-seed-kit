@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-TW" data-page-class="showcase">
+<!-- Fixed-size README image (1440 px wide), screenshotted by build_assets.py: a fixed-size canvas, not a page
+     that reflows. The slots {{...}} are filled from the shipped seed files (manifest, questions.json,
+     owner-zone.template.md), never typed here. -->
+<head>
+<meta charset="utf-8">
+<title>bache-agent-system-seed-kit hero</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width:1440px; padding:36px 44px 40px; }
+  .cols { display:grid; grid-template-columns:400px 1fr; gap:40px; align-items:start; }
+  .req { background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:18px 20px;
+         box-shadow:0 3px 12px rgba(0,0,0,.07); font-size:19px; line-height:1.7; }
+  .req .url { font-family:"Cascadia Mono","Consolas",monospace; font-size:13.5px; color:var(--blue); word-break:break-all; }
+  .home { margin-top:18px; border:2px dashed var(--rule); border-radius:6px; padding:16px 18px; background:#eef1f4; }
+  .home .name { font-family:"Cascadia Mono","Consolas",monospace; font-size:16px; }
+  .home .empty { color:var(--mute); font-size:16px; margin-top:6px; }
+  .after { display:grid; grid-template-columns:430px 1fr; gap:28px; align-items:start; }
+  pre { margin:0; font-size:14px; line-height:1.55; white-space:pre-wrap; word-break:break-word; color:#22272e; }
+  pre.tree { font-size:15px; white-space:pre; }
+  pre.tree .dim { color:var(--mute); }
+  .zone .lab { display:inline-block; font-size:13px; font-weight:700; color:#fff; border-radius:3px; padding:1px 8px; margin-bottom:6px; }
+  .zone .lab.mine { background:var(--ok); } .zone .lab.managed { background:var(--blue); }
+  .zone .hint { color:var(--mute); font-size:13.5px; margin:6px 0 0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; }
+  .zone pre .c { color:var(--mute); }
+  .zone pre .imp { font-weight:700; color:var(--blue); }
+  .arrow { color:var(--blue); font-weight:700; font-size:15px; margin:14px 0 14px; letter-spacing:.04em; }
+</style>
+</head>
+<body>
+  <h1>一句話的請求，換來一個資料夾加兩段文字</h1>
+  <p class="sub">安裝只新增：設定資料夾裡多一個 <code>bache-seed/</code>，並在你的 <code>CLAUDE.md</code> 末尾附加兩段；其他檔案一律不動。</p>
+  <div class="cols">
+    <div>
+      <p class="colhead">安裝前：你對 agent 說的一句話</p>
+      <div class="req">請讀<span class="url" style="display:block;margin:4px 0;word-break:normal;font-size:13.5px">https://github.com/WizerdBaChe/<wbr>bache-agent-system-seed-kit/<wbr>tree/v1.0.0</span>的 AGENTS.md，照 <span class="mono" style="font-size:14px">seed/SETUP-AND-UPGRADE.md</span> 的 Part B 幫我裝好。</div>
+      <div class="home">
+        <div class="name">設定資料夾 (config home)/</div>
+        <div class="empty">（空的：還沒有任何規則）</div>
+      </div>
+    </div>
+    <div>
+      <p class="colhead">安裝後：多出來的東西（說「好」之後才寫入）</p>
+      <div class="after">
+        <div class="box blue">
+          <pre class="tree">{{TREE}}</pre>
+        </div>
+        <div class="zone">
+          <div class="box ok">
+            <span class="lab mine">你的區：一題一行，升級不動</span>
+            <pre>{{ZONE}}</pre>
+          </div>
+          <div class="box blue">
+            <span class="lab managed">管理區塊：三行，拿掉就關閉種子</span>
+            <pre>{{BLOCK}}</pre>
+          </div>
+          <p class="hint">以上兩段附加在 <code>CLAUDE.md</code> 的末尾（沒有這個檔就新建）。偏好行是五題的預設值；你的回答會取代它們。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

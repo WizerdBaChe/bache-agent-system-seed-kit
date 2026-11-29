@@ -1,0 +1,48 @@
+# bache-agent-system-seed-kit
+
+> A text-only starter ("seed") of one person's working-rules system for Claude Code, offered as a reference design to consult, not a standard: one always-loaded core file, five on-demand rule files (hard rules, command loop, dispatch, judgment R1-R8, rule maintenance), install questions with marked defaults, and a setup-and-upgrade rule set that lets an agent install it by hand into the user's config home without touching any existing file. No hook, tool, skill or memory ships; every seed rule is process-only. Includes the author's own full rule files as read-only reference and Python controls (stdlib only) that check the package and the shape of a finished install. Tested on Windows 11 and Python 3.12.
+
+Start at AGENTS.md. Pin a release tag, not main: v1.0.0, https://github.com/WizerdBaChe/bache-agent-system-seed-kit/tree/v1.0.0 (the same tag the README install prompt names). No API key or network is needed. The checks catch a careful or careless installing agent, not a hostile one (docs/EVIDENCE.md "Not claimed"). Code MIT; documentation, rule text and pictures CC BY 4.0.
+
+## Read-only route (no command execution)
+
+- [docs/EVIDENCE.md](docs/EVIDENCE.md): read first; its "Enforcement map" says which properties code checks (with file:line) and which rules are process only, and "Not claimed" lists the known gaps
+- [verify/controls_run.txt](verify/controls_run.txt): the recorded acceptance run; read it as the result instead of running the controls
+- [verify/fresh_clone_run.txt](verify/fresh_clone_run.txt): the same controls run from a fresh clone under an empty home
+- [verify/drill_run.txt](verify/drill_run.txt): three agent-led install drills, what they changed in the procedure, and what they did not cover
+- [seed/SETUP-AND-UPGRADE.md](seed/SETUP-AND-UPGRADE.md): the install and upgrade rule set; Part A properties, Part B first build, Part C upgrade, Part D limits
+- [seed/core.md](seed/core.md) and [seed/ops/OPS.md](seed/ops/OPS.md): the rules themselves
+- [AGENTS.md](AGENTS.md): its first section is facts about the repo; the rest is for an agent whose user asked for an install
+
+## Entry points
+
+- [AGENTS.md](AGENTS.md): reading order, first action, install table into the config home, adaptation rules, what not to adopt
+- [docs/BUILD-SPEC.md](docs/BUILD-SPEC.md): the contract; install shape, budgets, acceptance K1-K7, environment adaptation, declared edits
+- [docs/DEVELOPER.md](docs/DEVELOPER.md): structure tree, component and workflow diagrams, design choices, limits, manual acceptance (Traditional Chinese)
+
+## Run
+
+- [verify/run_controls.py](verify/run_controls.py): `python -X utf8 verify/run_controls.py <new-empty-dir>`; seven two-sided controls, every line must end in `-> ok`
+- [verify/seedkit.py](verify/seedkit.py): `check-seed`, `check-install <config-home>`, `snapshot`, `reference-install`, `manifest`; installing by hand needs none of it
+
+## The seed
+
+- [seed/core.md](seed/core.md): the always-loaded conditional rules (101 lines)
+- [seed/ops/](seed/ops/): OPS.md (entry, six hard rules, routing table), 00-maintenance-core.md, 10-command-loop.md, 20-dispatch.md, 30-judgment.md
+- [seed/questions.json](seed/questions.json): the only home of the install questions, defaults and preference lines
+- [seed/owner-zone.template.md](seed/owner-zone.template.md): the text appended to the owner's instruction file
+- [seed/SEED-MANIFEST.json](seed/SEED-MANIFEST.json): sha256 and bytes per seed file, and the version
+- [seed/PERSONALIZE.md](seed/PERSONALIZE.md) and [seed/GROW.md](seed/GROW.md): adjusting the rules, and when to add a guard, a skill or a tool
+- [seed/PHILOSOPHY.md](seed/PHILOSOPHY.md): ten beliefs behind the rules (Traditional Chinese, non-normative)
+
+## Reference
+
+- [reference-impl/](reference-impl/): seven files of the author's live config, byte copies apart from the declared edits in docs/BUILD-SPEC.md section 9 (CLAUDE.md, PHILOSOPHY.md, ops/OPS.md, ops/00-maintenance-core.md, ops/10-command-loop.md, ops/20-dispatch.md, ops/30-judgment.md); read-only, never installed
+- [verify/unshipped_paths.txt](verify/unshipped_paths.txt): origin paths those files cite that this repo does not ship, with a reason class
+
+## Optional
+
+- [README.en.md](README.en.md): English overview; [README.md](README.md): Traditional Chinese overview
+- [CHANGELOG.md](CHANGELOG.md): versions
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): no third-party material ships
+- [LICENSE](LICENSE) and [LICENSE-DOCS](LICENSE-DOCS): MIT for code, CC BY 4.0 for documentation and rule text

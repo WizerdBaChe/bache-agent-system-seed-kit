@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-TW" data-page-class="showcase">
+<!-- Fixed-size README image (720 px wide), screenshotted by build_assets.py. The rows are read from the table in
+     seed/GROW.md (English kept small under each zh-TW label); the zh-TW labels live in build_assets.py and the
+     build stops when the English source changed. -->
+<head>
+<meta charset="utf-8">
+<title>bache-agent-system-seed-kit growth stages</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width:720px; padding:30px 34px 30px; }
+  h1 { font-size:24px; }
+  .sub { font-size:15px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--rule); table-layout:fixed; }
+  th { text-align:left; font-size:14px; color:var(--mute); font-weight:600; padding:8px 10px; border-bottom:2px solid var(--rule); background:#eef1f4; }
+  td { vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--rule); font-size:15px; line-height:1.45; }
+  td.st { text-align:center; font-weight:700; color:var(--blue); font-size:18px; }
+  tr.here td { background:var(--okbg); }
+  .foot { color:var(--mute); font-size:14px; line-height:1.6; margin:12px 0 0; }
+</style>
+</head>
+<body>
+  <h1>種子之後，一次加一層</h1>
+  <p class="sub">每一層都要先「看到」那件事才進入；沒看到就不加。</p>
+  <table>
+    <colgroup><col style="width:56px"><col style="width:300px"><col></colgroup>
+    <thead><tr><th>階段</th><th>加上</th><th>看到這件事才進入</th></tr></thead>
+    <tbody>{{ROWS}}</tbody>
+  </table>
+  <p class="foot">{{FOOT}}</p>
+</body>
+</html>

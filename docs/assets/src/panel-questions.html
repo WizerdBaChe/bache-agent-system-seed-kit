@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-TW" data-page-class="showcase">
+<!-- Fixed-size README image (720 px wide), screenshotted by build_assets.py. The slots {{...}} are filled from
+     seed/questions.json (zh-TW wording, the default option marked), never typed here. -->
+<head>
+<meta charset="utf-8">
+<title>bache-agent-system-seed-kit install questions</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width:720px; padding:30px 34px 30px; }
+  h1 { font-size:24px; }
+  .sub { font-size:15px; margin-bottom:18px; }
+  .q { background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:14px 18px 10px; margin:0 0 14px; }
+  .q h2 { font-size:18px; margin:0 0 10px; font-weight:700; }
+  .q h2 .n { color:var(--blue); margin-right:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; padding:8px 10px; margin:0 0 6px; border:1px solid transparent; border-radius:4px; font-size:16px; line-height:1.5; }
+  .opt .dot { flex:none; width:14px; height:14px; border:2px solid var(--mute); border-radius:50%; margin-top:5px; box-sizing:border-box; }
+  .opt.rec { background:var(--okbg); border-color:#b9d8c0; }
+  .opt.rec .dot { border-color:var(--ok); background:radial-gradient(circle, var(--ok) 0 38%, transparent 42%); }
+  .foot { color:var(--mute); font-size:14px; line-height:1.6; margin:4px 0 0; }
+  .foot b { color:var(--ink); }
+</style>
+</head>
+<body>
+  <h1>安裝時你會看到的三個問題</h1>
+  <p class="sub">一次問完，每題都有標好建議的答案。</p>
+  {{QUESTIONS}}
+  <p class="foot">{{FOOT}}</p>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "kit": "bache-agent-system-seed-kit",
+  "version": "1.0.0",
+  "files": {
+    "core.md": {
+      "sha256": "1453d0a2f33df660d32508a2131feea95fb9eb6c9c634b21d32e10b442fba624",
+      "bytes": 6049
+    },
+    "GROW.md": {
+      "sha256": "b3c0f9ece84b755f72d23467f9e443a9d09dee40ac93ee4ac22da5c23e2d72ca",
+      "bytes": 3765
+    },
+    "ops/00-maintenance-core.md": {
+      "sha256": "f6b08cbeb67fc6fd8a5980aaa13c9ce3ca90c9dff8ab870445ed743dd7924ff6",
+      "bytes": 3057
+    },
+    "ops/10-command-loop.md": {
+      "sha256": "aaca6ae5fd629c45939523bd2150fdb3ef48cae4787fdc3790a140d224bb97b3",
+      "bytes": 3661
+    },
+    "ops/20-dispatch.md": {
+      "sha256": "bc24b24cfbfb3ff0b5be2c82ff50b60be7db4407d64b0e63c0d8203d75f1aec2",
+      "bytes": 4303
+    },
+    "ops/30-judgment.md": {
+      "sha256": "306d7afdc1635ec5902362be8cd1c2713a1e2db40fac2fc2be00fb7c348145b6",
+      "bytes": 5931
+    },
+    "ops/OPS.md": {
+      "sha256": "5ca1c4148554173f72efc5336f9281a3aab54c97d8b2cf7d60bda195ef0b6507",
+      "bytes": 2495
+    },
+    "owner-zone.template.md": {
+      "sha256": "ef2bda0b2f920d718ac7c92a6aadedf2da183e8755bb50ec2ce85e5afe315a7c",
+      "bytes": 453
+    },
+    "PERSONALIZE.md": {
+      "sha256": "c5d36ee5747cb926bc8df173b9defdcfaf23d315baaa6a272e72c3d0967a1d8f",
+      "bytes": 3875
+    },
+    "PHILOSOPHY.md": {
+      "sha256": "00fa5fad7415c6ee8696c836c12b4c89d56a999c979b2552c4b970469df00862",
+      "bytes": 2452
+    },
+    "questions.json": {
+      "sha256": "4ab2483b498c2402f03d5edf1940afa05dc9b3afc4d13535d28a51c98c1804cd",
+      "bytes": 4869
+    },
+    "SETUP-AND-UPGRADE.md": {
+      "sha256": "a4dafe5da3bdd92017b0c0f06efeddd25c246156e574a7a7d418854563a7fe9e",
+      "bytes": 10407
+    }
+  }
+}

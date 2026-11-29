@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 676" width="1300" height="676" role="img" aria-labelledby="t d" font-family="'Segoe UI','Microsoft JhengHei','Noto Sans TC',sans-serif">
+<title id="t">Install flow</title>
+<desc id="d">1. Get the files, then read → 2. Find the config home → 3. Inventory (read-only) → 4. Find conflicts → 5. Plan and questions → 6. Write → 7. Record → 8. Verify, then report</desc>
+<defs><marker id="m-main" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" fill="#0969da"/></marker><marker id="m-side" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" fill="#6e7781"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path data-edge="e1" data-kind="main" d="M270 242L370 242" fill="none" stroke="#0969da" stroke-width="2.25" marker-end="url(#m-main)"/>
+<path data-edge="e2" data-kind="main" d="M600 242L700 242" fill="none" stroke="#0969da" stroke-width="2.25" marker-end="url(#m-main)"/>
+<path data-edge="e3" data-kind="main" d="M930 242L1030 242" fill="none" stroke="#0969da" stroke-width="2.25" marker-end="url(#m-main)"/>
+<path data-edge="e4" data-kind="main" d="M1145 278L1145 530" fill="none" stroke="#0969da" stroke-width="2.25" marker-end="url(#m-main)"/>
+<path data-edge="e5" data-kind="main" d="M1030 566L930 566" fill="none" stroke="#0969da" stroke-width="2.25" marker-end="url(#m-main)"/>
+<path data-edge="e6" data-kind="main" d="M700 566L600 566" fill="none" stroke="#0969da" stroke-width="2.25" marker-end="url(#m-main)"/>
+<path data-edge="e7" data-kind="main" d="M370 566L270 566" fill="none" stroke="#0969da" stroke-width="2.25" marker-end="url(#m-main)"/>
+<path data-edge="x1" data-kind="side" d="M815 206L815 96" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#m-side)"/>
+<path data-edge="x2" data-kind="side" d="M1145 206L1145 96" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#m-side)"/>
+<path data-edge="i1" data-kind="side" d="M815 278L815 368" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#m-side)"/>
+<path data-edge="i2" data-kind="side" d="M815 440L815 530" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#m-side)"/>
+<rect data-node="S1" x="40" y="206" width="230" height="72" rx="8" fill="#ddeafb" stroke="#3b74c9" stroke-width="1.5"/>
+<text data-name="S1" x="155" y="238" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Get the files, then read</text>
+<text data-role="S1" x="155" y="261" text-anchor="middle" font-size="13" fill="#57606a">files on your machine first</text>
+<g data-badge="S1"><circle cx="44" cy="210" r="14" fill="#0969da"/><text x="44" y="215.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text></g>
+<rect data-node="S2" x="370" y="206" width="230" height="72" rx="8" fill="#ddeafb" stroke="#3b74c9" stroke-width="1.5"/>
+<text data-name="S2" x="485" y="238" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Find the config home</text>
+<text data-role="S2" x="485" y="261" text-anchor="middle" font-size="13" fill="#57606a">read the env var, never ask</text>
+<g data-badge="S2"><circle cx="374" cy="210" r="14" fill="#0969da"/><text x="374" y="215.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text></g>
+<rect data-node="S3" x="700" y="206" width="230" height="72" rx="8" fill="#ddeafb" stroke="#3b74c9" stroke-width="1.5"/>
+<text data-name="S3" x="815" y="238" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Inventory (read-only)</text>
+<text data-role="S3" x="815" y="261" text-anchor="middle" font-size="13" fill="#57606a">file · seed folder · imports</text>
+<g data-badge="S3"><circle cx="704" cy="210" r="14" fill="#0969da"/><text x="704" y="215.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text></g>
+<rect data-node="S4" x="1030" y="206" width="230" height="72" rx="8" fill="#ddeafb" stroke="#3b74c9" stroke-width="1.5"/>
+<text data-name="S4" x="1145" y="238" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Find conflicts</text>
+<text data-role="S4" x="1145" y="261" text-anchor="middle" font-size="13" fill="#57606a">topics you already wrote</text>
+<g data-badge="S4"><circle cx="1034" cy="210" r="14" fill="#0969da"/><text x="1034" y="215.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text></g>
+<rect data-node="S5" x="1030" y="530" width="230" height="72" rx="8" fill="#ddeafb" stroke="#3b74c9" stroke-width="1.5"/>
+<text data-name="S5" x="1145" y="562" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Plan and questions</text>
+<text data-role="S5" x="1145" y="585" text-anchor="middle" font-size="13" fill="#57606a">you say yes before any write</text>
+<g data-badge="S5"><circle cx="1034" cy="534" r="14" fill="#0969da"/><text x="1034" y="539.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text></g>
+<rect data-node="S6" x="700" y="530" width="230" height="72" rx="8" fill="#ddeafb" stroke="#3b74c9" stroke-width="1.5"/>
+<text data-name="S6" x="815" y="562" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Write</text>
+<text data-role="S6" x="815" y="585" text-anchor="middle" font-size="13" fill="#57606a">copy files · append to the end</text>
+<g data-badge="S6"><circle cx="704" cy="534" r="14" fill="#0969da"/><text x="704" y="539.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text></g>
+<rect data-node="S7" x="370" y="530" width="230" height="72" rx="8" fill="#ddeafb" stroke="#3b74c9" stroke-width="1.5"/>
+<text data-name="S7" x="485" y="562" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Record</text>
+<text data-role="S7" x="485" y="585" text-anchor="middle" font-size="13" fill="#57606a">install-record.json</text>
+<g data-badge="S7"><circle cx="374" cy="534" r="14" fill="#0969da"/><text x="374" y="539.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">7</text></g>
+<rect data-node="S8" x="40" y="530" width="230" height="72" rx="8" fill="#ddeafb" stroke="#3b74c9" stroke-width="1.5"/>
+<text data-name="S8" x="155" y="562" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Verify, then report</text>
+<text data-role="S8" x="155" y="585" text-anchor="middle" font-size="13" fill="#57606a">hashes · one block · new session</text>
+<g data-badge="S8"><circle cx="44" cy="534" r="14" fill="#0969da"/><text x="44" y="539.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">8</text></g>
+<rect data-node="X1" x="700" y="24" width="230" height="72" rx="36" fill="#eef1f4" stroke="#57606a" stroke-width="1.5"/>
+<text data-name="X1" x="815" y="56" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Go to Part C: upgrade</text>
+<text data-role="X1" x="815" y="79" text-anchor="middle" font-size="13" fill="#57606a">already installed: no reinstall</text>
+<rect data-node="X2" x="1030" y="24" width="230" height="72" rx="36" fill="#eef1f4" stroke="#57606a" stroke-width="1.5"/>
+<text data-name="X2" x="1145" y="56" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Keep your own line</text>
+<text data-role="X2" x="1145" y="79" text-anchor="middle" font-size="13" fill="#57606a">that question's line is left out</text>
+<rect data-node="INL" x="700" y="368" width="230" height="72" rx="36" fill="#eef1f4" stroke="#57606a" stroke-width="1.5"/>
+<text data-name="INL" x="815" y="400" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2328">Inline mode</text>
+<text data-role="INL" x="815" y="423" text-anchor="middle" font-size="13" fill="#57606a">the block holds core.md text</text>
+<g data-chip="x1"><rect x="706.2" y="140" width="217.5999999999999" height="22" rx="11" fill="#ffffff" stroke="#6e7781" stroke-width="1"/><text x="815" y="156" text-anchor="middle" font-size="14" fill="#57606a">seed folder already exists</text></g>
+<g data-chip="x2"><rect x="1017.2" y="140" width="255.59999999999988" height="22" rx="11" fill="#ffffff" stroke="#6e7781" stroke-width="1"/><text x="1145" y="156" text-anchor="middle" font-size="14" fill="#57606a">you already wrote on that topic</text></g>
+<g data-chip="i1"><rect x="717.6" y="312" width="194.79999999999993" height="22" rx="11" fill="#ffffff" stroke="#6e7781" stroke-width="1"/><text x="815" y="328" text-anchor="middle" font-size="14" fill="#57606a">no @path import support</text></g>
+<path data-legend="main" d="M40 646L76 646" fill="none" stroke="#0969da" stroke-width="2.25" marker-end="url(#m-main)"/>
+<text x="86" y="651" font-size="14" fill="#57606a">main path: read by number</text>
+<path data-legend="side" d="M315.9999999999999 646L351.9999999999999 646" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#m-side)"/>
+<text x="361.9999999999999" y="651" font-size="14" fill="#57606a">branch (the three exits)</text>
+</svg>

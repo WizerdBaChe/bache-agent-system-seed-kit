@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "note": "The only home of the install questions, their defaults and the preference line each answer writes. 'probe' questions are answered by looking, never asked. 'ask' questions go out in ONE batch with the default marked; an owner who answers 'not sure' or does not answer gets the default.",
+  "max_asked": 3,
+  "unsure_answers": ["not sure", "don't know", "use the recommended", "不確定", "不知道", "都用建議", "隨便"],
+  "questions": [
+    {
+      "id": "reply_language",
+      "mode": "probe",
+      "probe": "The language the owner wrote the install request in. Write its name the way the owner would (for example the language's own name for itself). State it in the plan so the owner can correct it; do not ask it as a question.",
+      "default": "the language I write to you in",
+      "line": "Reply to me in {value}; keep the English name beside a translated technical term."
+    },
+    {
+      "id": "explain_level",
+      "mode": "ask",
+      "changes": "How much the agent explains as it works.",
+      "ask": {
+        "zh-TW": "你希望我解釋到什麼程度？",
+        "en": "How much should I explain as I work?"
+      },
+      "default": "beginner",
+      "options": {
+        "beginner": {
+          "label": {"zh-TW": "我是新手，請順手解釋（建議）", "en": "I am new to this: explain as you go (recommended)"},
+          "line": "I am new to this. Explain a term the first time you use it, say what a command will do before you run it, and when you ask me something give one recommended answer."
+        },
+        "fluent": {
+          "label": {"zh-TW": "我熟，精簡就好", "en": "I know my tools: keep it short"},
+          "line": "I know my tools. Keep replies short and skip explanations of standard terms."
+        }
+      }
+    },
+    {
+      "id": "autonomy",
+      "mode": "ask",
+      "changes": "How often the agent stops to ask before acting.",
+      "ask": {
+        "zh-TW": "哪些事要先問你？",
+        "en": "What should I check with you before doing?"
+      },
+      "default": "balanced",
+      "options": {
+        "balanced": {
+          "label": {"zh-TW": "能復原的小決定你自己做、做完講一聲；不能復原或會送出去的先問（建議）", "en": "Decide small reversible things yourself and tell me; ask before anything irreversible or outgoing (recommended)"},
+          "line": "Decide reversible things yourself and tell me in one line. Ask me before anything that cannot be undone or that leaves this machine."
+        },
+        "ask_more": {
+          "label": {"zh-TW": "多問一點：新建資料夾、安裝東西、一次改多個檔案也先問", "en": "Ask more: also before new folders, installs, or multi-file changes"},
+          "line": "Besides irreversible and outgoing actions, also ask me before creating a folder, installing anything, or changing more than one file at once."
+        },
+        "ask_first": {
+          "label": {"zh-TW": "每次改檔案前都先給我看計畫", "en": "Show me the plan before every file change"},
+          "line": "Show me the plan and wait for my yes before every change to a file."
+        }
+      }
+    },
+    {
+      "id": "work_focus",
+      "mode": "ask",
+      "changes": "Which habits the agent leans on: code checks, or sourcing and careful wording.",
+      "ask": {
+        "zh-TW": "你主要拿它做什麼？",
+        "en": "What will you mostly use me for?"
+      },
+      "default": "mixed",
+      "options": {
+        "mixed": {
+          "label": {"zh-TW": "都有，或還不確定（建議）", "en": "A mix, or not sure yet (recommended)"},
+          "line": "My work mixes code and documents. Apply the code rules inside code folders only."
+        },
+        "code": {
+          "label": {"zh-TW": "主要寫程式", "en": "Mostly code"},
+          "line": "Most of my work is code. Run the project's own tests before telling me something works."
+        },
+        "writing": {
+          "label": {"zh-TW": "主要是文件、筆記、研究", "en": "Mostly documents, notes and research"},
+          "line": "Most of my work is documents, notes and research. Say where a fact came from, and do not rewrite my wording beyond what I asked."
+        }
+      }
+    },
+    {
+      "id": "git",
+      "mode": "probe",
+      "probe": "Run the version command of git. It prints a version: present. The command is not found: absent. Never ask the owner whether they have git.",
+      "default": "absent",
+      "options": {
+        "present": {
+          "line": "git is installed here: commit finished pieces as you go, and never push without my yes."
+        },
+        "absent": {
+          "line": "git is not installed here: keep a dated copy before a risky edit, and tell me when a project has grown enough that git would help."
+        }
+      }
+    }
+  ]
+}

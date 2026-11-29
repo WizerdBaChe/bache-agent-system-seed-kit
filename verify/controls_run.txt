@@ -1,0 +1,14 @@
+$ python -X utf8 verify/run_controls.py <a-new-empty-dir>      (working tree, 2026-11-30, Windows 11)
+python 3.12.7 on win32; seed version 1.0.0
+K1 every cited file is a seed file: good=0 dangling | planted=2 dangling (2 planted) -> ok
+K2 no machine path, no cite of tooling: good=0 hits | planted=3 hits (3 planted lines) -> ok
+K3 a beginner can answer every question (default, marked recommendation, two languages, small batch): good=0 failures; 3 asked of max 3 | planted=8 of 8 planted defects caught -> ok
+K4 size budgets: good=0 over (core.md 6049 B / 101 lines; largest ops file 5931 B (ops/30-judgment.md); seed total 51317 B in 12 files) | planted=1 over (core.md 14243 B / 102 lines) -> ok
+K5 manifest equals the files; version is the change log's top entry: good=0 mismatches, version 1.0.0 | planted=12 of 12 one-byte changes named by file -> ok
+K6 install check: empty home, home with existing rules (owner's language line kept), inline mode: good=0+0+0 failures, owner's line kept=True, inline opening line is the seed's sentence=True | planted=11 of 11 planted defects caught by their own code -> ok
+K7 a linked folder inside the seed is refused by name, never walked into: good=shipped seed walks clean=True | planted=refused=True, link named=True, outside file listed by the lenient walk=False -> ok
+controls: 7 of 7 ok, 0 undetermined, 0 failed
+exit=0
+
+This run was taken on the working tree before it was committed. The same controls run from a fresh
+clone of the committed files, under an empty home, are in verify/fresh_clone_run.txt.
