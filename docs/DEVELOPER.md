@@ -30,9 +30,9 @@ bache-agent-system-seed-kit/
 │  └── ops/ OPS.md, 00-maintenance-core.md, 10-command-loop.md, 20-dispatch.md, 30-judgment.md
 ├── verify/
 │  ├── seedkit.py                  種子與已安裝副本的檢查
-│  ├── run_controls.py             雙側驗收 K1-K7
+│  ├── run_controls.py             雙側驗收 K1-K8
 │  ├── unshipped_paths.txt         參考檔引用、但刻意不出貨的原環境路徑與原因
-│  └── controls_run.txt, fresh_clone_run.txt, drill_run.txt   驗收、全新複製重跑、安裝演練的紀錄
+│  └── controls_run.txt, fresh_clone_run.txt, drill_run.txt, load_run.txt   驗收、全新複製重跑、安裝與還原演練、新對話載入實測的紀錄
 └── docs/
    ├── BUILD-SPEC.md               規格（英文，給 agent 執行）
    ├── EVIDENCE.md                 量測、來源、Enforcement map、不宣稱
@@ -50,7 +50,7 @@ flowchart TB
     SEED["seed/<br/>12 個檔 + 清單"]
     REF["reference-impl/<br/>唯讀參考"]
     KIT["verify/seedkit.py<br/>檢查函式"]
-    CTL["verify/run_controls.py<br/>K1-K7 雙側驗收"]
+    CTL["verify/run_controls.py<br/>K1-K8 雙側驗收"]
   end
   subgraph home["使用者的設定資料夾"]
     CM["CLAUDE.md<br/>使用者原有內容 + 偏好區 + 管理區塊"]
@@ -91,14 +91,15 @@ sequenceDiagram
 
 | 位置 | 做什麼 |
 |---|---|
-| `verify/seedkit.py` `check_cites` | K1：種子檔引用的檔案都是種子檔 |
+| `verify/seedkit.py` `check_cites` | K1：種子檔引用的檔案都是種子檔（反引號裡的檔名、Markdown 連結、帶 `#錨點` 的寫法都算） |
 | `verify/seedkit.py` `check_machine` | K2：沒有機器路徑、沒有引用種子不帶的工具 |
-| `verify/seedkit.py` `check_questions` | K3：每題都有預設、標好建議、雙語；一次最多問 `max_asked` 題；模板與題目的欄位一一對應 |
+| `verify/seedkit.py` `check_questions` | K3：每題都有預設、預設選項的標籤以「（建議）」／「(recommended)」結尾且只有它有、雙語；一次最多問 `max_asked` 題；模板與題目的欄位一一對應 |
 | `verify/seedkit.py` `check_budgets` | K4：`core.md` 8,192 B／200 行、每個 `ops/` 檔 8,192 B、整個種子 65,536 B |
 | `verify/seedkit.py` `check_manifest`、`make_manifest` | K5：清單等於檔案、版本等於 CHANGELOG 最上面一筆 |
 | `verify/seedkit.py` `walk_files`、`Refuse` | K7：遇到連結資料夾（junction 或 symlink）就點名拒絕，不走進去 |
 | `verify/seedkit.py` `reference_install`、`check_install`、`snapshot` | K6：同一套安裝程序寫成程式，讓驗收有一個已知正確的安裝可以去破壞；`check_install` 是安裝後能從成品讀出來的檢查 |
-| `verify/run_controls.py` `k1`-`k7` | 每個控制跑一次真的（必須過）與一次種下缺陷的副本（必須不過），印出兩邊的值 |
+| `verify/seedkit.py` `check_undo` | K8：照 Part A8 還原之後，種子資料夾與標記行都不見、既有檔案沒變、指示檔只剩原本內容加（可留可刪的）偏好區 |
+| `verify/run_controls.py` `k1`-`k8` | 每個控制跑一次真的（必須過）與一次種下缺陷的副本（必須不過），印出兩邊的值 |
 | `seed/questions.json` | 問題、預設值、各答案寫入的偏好句的唯一出處 |
 
 ## 環境
@@ -115,7 +116,7 @@ python -X utf8 verify/run_controls.py <一個不存在或空的新資料夾>
 python -X utf8 verify/seedkit.py check-seed
 ```
 
-- `run_controls.py`：七個控制，每行都要以 `-> ok` 結尾並印出兩邊的值；`-> UNDT` 是這台機器無法判定，不是通過。資料夾不可與 repo 重疊，腳本會複製種子進去、破壞副本、最後刪掉。
+- `run_controls.py`：八個控制，每行都要以 `-> ok` 結尾並印出兩邊的值；`-> UNDT` 是這台機器無法判定，不是通過。資料夾不可與 repo 重疊，腳本會複製種子進去、破壞副本、最後刪掉。
 - `check-seed`：只檢查種子本身（K1-K5），最後一行是 `check-seed: pass` 或失敗數。
 - 檢查一個裝好的設定資料夾（先在安裝**前**拍快照，才能檢查「沒動到既有檔案」與「原本內容是不變的前綴」）：
 
@@ -123,6 +124,9 @@ python -X utf8 verify/seedkit.py check-seed
 python -X utf8 verify/seedkit.py snapshot <設定資料夾> <快照.json>
 python -X utf8 verify/seedkit.py check-install <設定資料夾> --before <快照.json>
 ```
+
+- 還原之後檢查（用的是安裝**前**拍的同一份快照）：`python -X utf8 verify/seedkit.py check-undo <設定資料夾> --before <快照.json>`。
+- 新對話有沒有載入 `core.md`：沒有腳本，做法與一次實測的原文在 [`verify/load_run.txt`](../verify/load_run.txt)（headless `claude -p`，附一個拿掉 `core.md` 的對照組）。要點：別在 session 的 scratchpad 資料夾裡跑（Claude Code 不載入那裡的 `CLAUDE.md`），並排除你自己的使用者層級規則，否則答對可能是你自己的規則答的。
 
 - 改了種子檔之後要重做清單：`python -X utf8 verify/seedkit.py manifest --version X.Y.Z`，並讓 `CHANGELOG.md` 最上面一筆是同一版。
 
@@ -133,15 +137,15 @@ python -X utf8 verify/seedkit.py check-install <設定資料夾> --before <快�
 - **探測，不要問。** 設定資料夾、語言、git 有沒有，都是看得出來的事，問新手只會得到亂答案（也是路徑出錯的來源）。能看出來的一律用看的，並把結果寫進計畫讓使用者更正。
 - **只問三題，而且每題都預設好。** 新手無法比較沒用過的選項，所以每題標出建議答案，回「不確定」就用預設；`questions.json` 的 `max_asked` 與 K3 把這件事變成檢查。
 - **使用者原本寫過的主題，用使用者的句子。** 避免偏好句跟既有規則互相打架；衝突記在 `left_out` 與 `conflicts`。
-- **沒有專案層級的安裝（v1.0.0）。** 範圍先收在使用者層級，專案層級的衝突規則留待有實際需要再做。已經有成熟規則的人應該讀、不要裝。
+- **沒有專案層級的安裝（v1.0.1）。** 範圍先收在使用者層級，專案層級的衝突規則留待有實際需要再做。已經有成熟規則的人應該讀、不要裝。
 - **有內嵌模式 (inline mode)。** 不支援 `@path` 匯入的 agent，管理區塊直接放 `core.md` 的文字，前面加一行說明種子檔在指示檔旁邊的 `bache-seed` 資料夾裡（否則貼進去之後 `core.md` 裡的相對路徑會指錯地方）。這個組合沒有演練過，文件裡明說。
 - **種子沒有任何程式強制。** 這是刻意的：文字不會因路徑或作業系統壞掉。代價是規則靠 agent 讀了照做，`GROW.md` 說了什麼時候值得補一個守衛。
 
 ## 限制
 
 - 種子裡每一條規則都是流程規則 (process only)，沒有任何程式強制；控制項檢查的是套件與安裝後的樣子，不是 agent 守不守規則。逐條的對照在 [`EVIDENCE.md`](EVIDENCE.md) 的 Enforcement map。
-- 只在 Claude Code 上演練過；其他 agent 走內嵌模式，沒演練。三次演練都從已在電腦上的資料夾開始，沒演練從 repo 網址取得檔案、裝完開新對話、還原、沒有 git 的電腦（`verify/drill_run.txt` 的 Not covered）。Cowork 桌面版的對話會略過解析到工作目錄之外的使用者層級匯入，匯入那一行可能不會載入。
-- 還沒有在真正新手的機器上裝過；升級路徑從沒跑過（沒有第二個版本）。
+- 只在 Claude Code 上演練過；其他 agent 走內嵌模式，沒演練。三次安裝演練與一次還原演練都從已在電腦上的資料夾開始，沒演練從 repo 網址取得檔案、最後一步三個小測試由 agent 實跑、沒有 git 的電腦（`verify/drill_run.txt` 的 Not covered）。新對話載入量過一次，但量的是放在專案資料夾的安裝，不是設定資料夾（`verify/load_run.txt`）。Cowork 桌面版的對話會略過解析到工作目錄之外的使用者層級匯入，匯入那一行可能不會載入。
+- 還沒有在真正新手的機器上裝過；升級路徑還沒在真的安裝上跑過（v1.0.1 是第一個可升級過去的版本）。
 - `seed/ops/*` 與 `seed/core.md` 是原檔的濃縮改寫，可能漏掉一些細節；完整文字在 `reference-impl/`。
 - 威脅模型是謹慎或粗心的安裝 agent，不是惡意的；`install-record.json` 沒有簽章。
 - 控制項只在 Windows 11、Python 3.12.7 上跑過。

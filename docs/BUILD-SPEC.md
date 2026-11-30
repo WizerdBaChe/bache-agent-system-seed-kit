@@ -17,7 +17,7 @@ It is "BaChe's personal system; a design to consult, not a standard", in its mos
 Non-goals (each is a decision, not an omission):
 
 - No hooks, tools, skills or memory. Every seed rule is process-only; `seed/GROW.md` says when a rule has earned a guard.
-- No project-scope install in v1.0.0: the seed installs at user level only.
+- No project-scope install in v1.0.1: the seed installs at user level only.
 - No attempt to make an agent obey the rules. The controls check the package and the shape of an install.
 - Not a replacement for a mature rule set. An owner who already has one should read the seed, not install it
   (`seed/SETUP-AND-UPGRADE.md` Part D).
@@ -47,14 +47,15 @@ README.md, README.en.md, AGENTS.md, llms.txt, CHANGELOG.md, LICENSE, LICENSE-DOC
 ```
 
 Self-contained means: a seed file cites only other seed files, the owner's `CLAUDE.md`, or `install-record.json`
-(`CITE_NOT_SEED`, `verify/seedkit.py:49`); it carries no machine path and no cite of tooling the seed does not
+(`CITE_NOT_SEED`, `verify/seedkit.py:50`); a cite is a `.md` or `.json` name in backticks or a Markdown link target,
+with or without `#anchor`; it carries no machine path and no cite of tooling the seed does not
 carry (control K2).
 
 ## 3. The install contract
 
 What an install produces in the config home (the folder holding the user's `CLAUDE.md`):
 
-1. **The seed folder `bache-seed/`** (`FOLDER`, `verify/seedkit.py:32`): every file listed in `seed/SEED-MANIFEST.json`
+1. **The seed folder `bache-seed/`** (`FOLDER`, `verify/seedkit.py:33`): every file listed in `seed/SEED-MANIFEST.json`
    plus the manifest, byte-identical, keeping the `ops/` subfolder, plus `install-record.json`.
 2. **The owner zone**, appended to the END of the instruction file: the heading `## My working preferences`
    (`ZONE_HEADING`, line 38), a comment line, then one preference line per question answer, from
@@ -65,11 +66,11 @@ What an install produces in the config home (the folder holding the user's `CLAU
    (`BEGIN`, line 36), the last is exactly `<!-- bache-seed:end -->` (`END`, line 37), and the middle line is
    `@bache-seed/core.md` (`IMPORT_LINE`, line 39). In inline mode the middle line is replaced by one opening line
    that says the seed files are in the `bache-seed` folder beside the instruction file (`INLINE_NOTE`,
-   `verify/seedkit.py:258`), an empty line, and the text of `core.md`, so the block is longer than three lines. An
+   `verify/seedkit.py:276`), an empty line, and the text of `core.md`, so the block is longer than three lines. An
    instruction file that does not exist is created. The bytes before the appended text are unchanged.
 4. **Nothing else is touched:** no settings file, no hook, no existing file other than the append of items 2 and 3,
    nothing outside `bache-seed/` and the instruction file.
-5. **The record** `bache-seed/install-record.json` has these keys (`RECORD_KEYS`, `verify/seedkit.py:56-58`):
+5. **The record** `bache-seed/install-record.json` has these keys (`RECORD_KEYS`, `verify/seedkit.py:66-68`):
    `kit`, `version`, `installed`, `config_home`, `resolved_by`, `mode`, `instruction_file`,
    `instruction_file_existed`, `answers`, `answered_by`, `left_out`, `conflicts`, `files`, `owner_modified`,
    `uninstall`. `mode` is `import` or `inline`; `answered_by` maps each question id to `probe`, `owner` or `default`;
@@ -116,36 +117,38 @@ on a missing record or an unknown hash. Which of these a script can read off a f
   for every option, and its default option is marked `建議` (zh-TW) and `recommended` (en).
 - The template and the questions name the same slots: every `{{id}}` in `owner-zone.template.md` is a question id or
   `install_date`, and each question id appears in the template exactly once. Rendering the default answers leaves no
-  slot and exactly one managed block. All of this is `check_questions`, `verify/seedkit.py:146` (control K3).
+  slot and exactly one managed block. All of this is `check_questions`, `verify/seedkit.py:157` (control K3); the recommended mark is the exact
+ending `（建議）` / `(recommended)` on the default option's labels and on no other option.
 
-## 6. Budgets (`verify/seedkit.py:43-45`, control K4)
+## 6. Budgets (`verify/seedkit.py:44-46`, control K4)
 
 | item | limit | measured in this release |
 |---|---|---|
-| `seed/core.md` | 8,192 B and 200 lines | 6,049 B, 101 lines |
-| each file under `seed/ops/` | 8,192 B | largest 5,931 B (`ops/30-judgment.md`) |
-| the seed in total (12 files, manifest excluded) | 65,536 B | 51,317 B |
+| `seed/core.md` | 8,192 B and 200 lines | 6,282 B, 104 lines |
+| each file under `seed/ops/` | 8,192 B | largest 6,358 B (`ops/30-judgment.md`) |
+| the seed in total (12 files, manifest excluded) | 65,536 B | 52,435 B |
 
 `core.md` is loaded in every session, so its budget is the one that matters: the docs recommend under 200 lines per
 `CLAUDE.md` file. Over budget means moving text to an on-demand file, never squeezing wording
 (`seed/ops/00-maintenance-core.md` rule 5).
 
-## 7. Acceptance K1-K7 (`python -X utf8 verify/run_controls.py <a-new-empty-dir>`)
+## 7. Acceptance K1-K8 (`python -X utf8 verify/run_controls.py <a-new-empty-dir>`)
 
 Each control runs the real check on the shipped seed (must pass) and on a copy with planted defects (must fail), and
 prints both asserted values, not only the verdict. A line ending `-> UNDT` could not be decided on this machine and
 is not a pass. The scratch folder must not exist or be empty and must not overlap the repo. Evidence rung: example
-scenarios with known-bad mutants, with K3 and K5 deriving their mutants from the artifact.
+scenarios with known-bad mutants, with K3 and K5 deriving their mutants from the artifact and K4 taking each mutant's size from the shipped seed.
 
 | id | good side asserts | planted side asserts |
 |---|---|---|
-| K1 cite closure | the shipped seed has 0 dangling cites | `core.md` plus a cite of `ops/40-maintenance.md` and one of `../../outside.md`: exactly 2 dangling |
-| K2 no machine path or tooling cite | 0 hits in the shipped seed | `GROW.md` plus a drive-letter path, a home path and a `tools/...` cite: exactly 3 hits |
-| K3 questions a beginner can answer | 0 failures, 3 asked of max 3 | one mutant per asked question for "default option removed" and for "recommended mark removed", one question too many, one template slot with no question: every mutant caught (8 of 8) |
-| K4 budgets | 0 over | `core.md` plus one line of 8,193 characters (8,194 B with its line end): at least one budget failure |
-| K5 manifest | 0 mismatches; manifest version equals the top `## vN.N.N` entry of `CHANGELOG.md` | for each seed file, flip its first byte: the check names exactly that file (12 of 12) |
-| K6 install check | install into an empty home, into a home with existing rules, settings and a rules folder (the owner's language line kept), and in inline mode: 0 failures in all three; the existing rules hold a double-brace word of the owner's that must not be read as a slot; the checker's inline opening line is the sentence in the seed text | 11 mutants, each caught by its own failure code: 10 of the existing-home install (slot left, two blocks, seed file edited, record missing, settings file touched, old rules rewritten, import target gone, answer not an option, preference line gone, stray file in the home) and 1 of the inline install (opening line gone): 11 of 11 |
+| K1 cite closure | the shipped seed has 0 dangling cites | `core.md` plus five cites of missing files (two backticked names, a Markdown link, two `#anchor` cites): exactly 5 dangling |
+| K2 no machine path or tooling cite | 0 hits in the shipped seed | `GROW.md` plus nine lines: a drive-letter path, `~/x` after a space, after `=` and after `[`, `$HOME`, `%USERPROFILE%`, `$env:USERPROFILE`, `/mnt/c` and a `tools/...` cite: exactly 9 hits |
+| K3 questions a beginner can answer | 0 failures, 3 asked of max 3 | per asked question: default option removed, recommended mark removed, mark negated ("not recommended"), a second option marked; one well-formed question too many (with its slot, so only the count limit can catch it, and it must be caught by that code alone); one template slot with no question: each caught by its own code (14 of 14) |
+| K4 budgets | 0 over | four copies, each crossing exactly one limit by a size taken from the shipped seed (core bytes, core lines, one `ops/` file, seed total): each caught alone by its own code (4 of 4) |
+| K5 manifest | 0 mismatches; manifest version equals the top `## vN.N.N` entry of `CHANGELOG.md` | for each seed file, flip its first byte: the check names exactly that file (12 of 12); a change log whose top entry is another version: `manifest-version` |
+| K6 install check | install into an empty home, into a home with existing rules, settings and a rules folder (the owner's language line kept), and in inline mode: 0 failures in all three; the existing rules hold a double-brace word of the owner's that must not be read as a slot; the checker's inline opening line is the sentence in the seed text | 11 mutants, each caught by its own failure code: 10 of the existing-home install (slot left, two blocks, seed file edited, record missing, settings file touched, old rules rewritten, import target gone (both `seed-file-missing` and `import-target`), answer not an option, preference line gone, stray file in the home) and 1 of the inline install (opening line gone): 11 of 11 |
 | K7 links | the shipped seed walks clean | a junction (Windows) or symlink inside a seed copy is refused by name when the manifest is built, the outside file is not shipped and is untouched; `UNDT` when a link cannot be created |
+| K8 undo | Part A8 done literally on a home with rules (owner zone kept, and full removal) and on an empty home: `check_undo` reports 0 failures in all three | 6 mutants, each caught by its own code: seed folder left, marker lines left, an earlier file changed, the old rules rewritten, a stray file, other text left after the owner zone: 6 of 6 |
 
 Exit 0 when every control is ok (`UNDT` is counted, not hidden), 1 when one failed, 2 when it could not run.
 The checks are the functions of `verify/seedkit.py`; the controls are in `verify/run_controls.py`. Exact line
@@ -202,10 +205,10 @@ The seed files under `seed/` are condensed rewrites, not byte copies; they carry
 - A version is a `## vX.Y.Z (date)` entry at the top of `CHANGELOG.md`; `seed/SEED-MANIFEST.json` carries the same
   version (control K5 fails when they differ). The manifest is regenerated by `python -X utf8 verify/seedkit.py
   manifest --version X.Y.Z`.
-- Upgrades are by released tag (v1.0.0 is the first), never by a moving branch (Part C1).
+- Upgrades are by released tag (v1.0.0 was the first), never by a moving branch (Part C1).
 - **The contract later versions keep** (`CHANGELOG.md` v1.0.0): the seed folder name `bache-seed`, the two marker
   lines of the managed block, and the keys of `install-record.json`. A later version that changes any of the three
   says so in its change log and in this section.
 - The owner zone is never touched by an upgrade; a new question in a later version is asked under A5 and an existing
-  answer is never asked again (C4). The upgrade path itself has never run: no second version exists, so section 7
-  proves nothing about it.
+  answer is never asked again (C4). The upgrade path itself has never run on a real install (v1.0.1 is the first version to upgrade to),
+  and section 7 proves nothing about it.

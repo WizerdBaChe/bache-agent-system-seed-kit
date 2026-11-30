@@ -1,6 +1,6 @@
 # Third-party notices
 
-Written for v1.0.0 (2026-11-30). Everything in this repository is the author's own work (see `LICENSE`,
+Written for v1.0.0 (2026-11-30), unchanged in v1.0.1. Everything in this repository is the author's own work (see `LICENSE`,
 `LICENSE-DOCS`).
 
 ## Vendored code and copied text
