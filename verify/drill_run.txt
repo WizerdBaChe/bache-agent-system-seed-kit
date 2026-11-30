@@ -78,7 +78,8 @@ Not covered by these drills:
   not run by an agent.
 - Undo: D4 above, once, by a small model, keeping the owner zone; a full removal was not drilled
   (control K8 covers both shapes in code).
-- The wording fixes after D3 and after the review were not drilled again.
+- The wording fixes after D3 and after the review were not drilled again, nor was the A8 sentence about the
+  empty line, added after D4.
 - Inline mode, an agent other than Claude Code, a machine without git, an owner who answers the
   questions one by one, and Part C (upgrade) were not drilled.
 - The drill agents ran on the author's machine; no outside person has installed this yet.

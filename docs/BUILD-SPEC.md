@@ -58,13 +58,13 @@ What an install produces in the config home (the folder holding the user's `CLAU
 1. **The seed folder `bache-seed/`** (`FOLDER`, `verify/seedkit.py:33`): every file listed in `seed/SEED-MANIFEST.json`
    plus the manifest, byte-identical, keeping the `ops/` subfolder, plus `install-record.json`.
 2. **The owner zone**, appended to the END of the instruction file: the heading `## My working preferences`
-   (`ZONE_HEADING`, line 38), a comment line, then one preference line per question answer, from
+   (`ZONE_HEADING`, `verify/seedkit.py:39`), a comment line, then one preference line per question answer, from
    `seed/owner-zone.template.md` with each `{{id}}` replaced by the `line` of the chosen option and `{{install_date}}`
    by the date. A topic the owner already wrote about keeps the owner's line; the seed's preference line for it is
    dropped (recorded in `left_out` and `conflicts`).
 3. **The managed block**, directly after the zone: three lines. The first starts with `<!-- bache-seed:begin`
-   (`BEGIN`, line 36), the last is exactly `<!-- bache-seed:end -->` (`END`, line 37), and the middle line is
-   `@bache-seed/core.md` (`IMPORT_LINE`, line 39). In inline mode the middle line is replaced by one opening line
+   (`BEGIN`, `verify/seedkit.py:37`), the last is exactly `<!-- bache-seed:end -->` (`END`, `:38`), and the middle
+   line is `@bache-seed/core.md` (`IMPORT_LINE`, `:40`). In inline mode the middle line is replaced by one opening line
    that says the seed files are in the `bache-seed` folder beside the instruction file (`INLINE_NOTE`,
    `verify/seedkit.py:276`), an empty line, and the text of `core.md`, so the block is longer than three lines. An
    instruction file that does not exist is created. The bytes before the appended text are unchanged.
@@ -77,8 +77,9 @@ What an install produces in the config home (the folder holding the user's `CLAU
    `files` maps a seed path (relative to the seed folder) to its sha256 (or `"not computed"` when no hash tool exists);
    each `conflicts` item has `topic`, `owner_line` and `resolution`.
 6. **Undo** is two actions: delete `bache-seed/`, remove the lines from the begin marker to the end marker (both
-   marker lines included). Undo was never carried out in a drill. The owner
-   zone stays, because it is the owner's; removing that section too is a full removal.
+   marker lines included) with the one empty line the install put before them. An agent carried it out once
+   (`verify/drill_run.txt` D4, owner zone kept), and K8 checks it in import and inline mode. The owner zone stays,
+   because it is the owner's; removing that section too is a full removal.
 7. **A new session is needed**: rules load at session start.
 
 Installing needs no Python, no git and no script (A7). `verify/seedkit.py reference-install` is the same procedure
@@ -124,9 +125,9 @@ ending `（建議）` / `(recommended)` on the default option's labels and on no
 
 | item | limit | measured in this release |
 |---|---|---|
-| `seed/core.md` | 8,192 B and 200 lines | 6,282 B, 104 lines |
-| each file under `seed/ops/` | 8,192 B | largest 6,358 B (`ops/30-judgment.md`) |
-| the seed in total (12 files, manifest excluded) | 65,536 B | 52,435 B |
+| `seed/core.md` | 8,192 B and 200 lines | 6,216 B, 104 lines |
+| each file under `seed/ops/` | 8,192 B | largest 6,400 B (`ops/30-judgment.md`) |
+| the seed in total (12 files, manifest excluded) | 65,536 B | 52,411 B |
 
 `core.md` is loaded in every session, so its budget is the one that matters: the docs recommend under 200 lines per
 `CLAUDE.md` file. Over budget means moving text to an on-demand file, never squeezing wording
@@ -141,14 +142,14 @@ scenarios with known-bad mutants, with K3 and K5 deriving their mutants from the
 
 | id | good side asserts | planted side asserts |
 |---|---|---|
-| K1 cite closure | the shipped seed has 0 dangling cites | `core.md` plus five cites of missing files (two backticked names, a Markdown link, two `#anchor` cites): exactly 5 dangling |
-| K2 no machine path or tooling cite | 0 hits in the shipped seed | `GROW.md` plus nine lines: a drive-letter path, `~/x` after a space, after `=` and after `[`, `$HOME`, `%USERPROFILE%`, `$env:USERPROFILE`, `/mnt/c` and a `tools/...` cite: exactly 9 hits |
-| K3 questions a beginner can answer | 0 failures, 3 asked of max 3 | per asked question: default option removed, recommended mark removed, mark negated ("not recommended"), a second option marked; one well-formed question too many (with its slot, so only the count limit can catch it, and it must be caught by that code alone); one template slot with no question: each caught by its own code (14 of 14) |
+| K1 cite closure | the shipped seed has 0 dangling cites | `core.md` plus five cites of missing files (two backticked names, a Markdown link, two cites carrying a `#anchor`; the file is checked, not the anchor): exactly 5 dangling |
+| K2 no machine path or tooling cite | 0 hits in the shipped seed | `GROW.md` plus twelve lines: a drive-letter path, `~/x` after a space, after `=` and after `[`, `$HOME`, `$USERPROFILE`, `%HOME%`, `%USERPROFILE%`, `$env:USERPROFILE`, `/mnt/c/x`, a bare `/mnt/c` and a `tools/...` cite: exactly 12 hits |
+| K3 questions a beginner can answer | 0 failures, 3 asked of max 3 | per asked question: default option removed, recommended mark removed, mark negated ("not recommended"), a second option marked; one well-formed question too many (with its slot, so only the count limit can catch it, and it must be caught by that code alone); one template slot with no question, one slot twice; on the first asked or probe question: a duplicate id, an unknown mode, a probe without text, no `changes`, no default, one option left, wording missing and a label missing (per language), a slot inside an option line, a free-text line without `{value}`: each caught by its own code (27 of 27) |
 | K4 budgets | 0 over | four copies, each crossing exactly one limit by a size taken from the shipped seed (core bytes, core lines, one `ops/` file, seed total): each caught alone by its own code (4 of 4) |
-| K5 manifest | 0 mismatches; manifest version equals the top `## vN.N.N` entry of `CHANGELOG.md` | for each seed file, flip its first byte: the check names exactly that file (12 of 12); a change log whose top entry is another version: `manifest-version` |
-| K6 install check | install into an empty home, into a home with existing rules, settings and a rules folder (the owner's language line kept), and in inline mode: 0 failures in all three; the existing rules hold a double-brace word of the owner's that must not be read as a slot; the checker's inline opening line is the sentence in the seed text | 11 mutants, each caught by its own failure code: 10 of the existing-home install (slot left, two blocks, seed file edited, record missing, settings file touched, old rules rewritten, import target gone (both `seed-file-missing` and `import-target`), answer not an option, preference line gone, stray file in the home) and 1 of the inline install (opening line gone): 11 of 11 |
+| K5 manifest | 0 mismatches; manifest version equals the top `## vN.N.N` entry of `CHANGELOG.md` | for each seed file, flip its first byte: the check names exactly that file (12 of 12); a change log whose top entry is another version: `manifest-version`; the manifest removed: `manifest-missing` |
+| K6 install check | install into an empty home, into a home with existing rules, settings and a rules folder (the owner's language line kept), and in inline mode: 0 failures in all three; the existing rules hold a double-brace word of the owner's that must not be read as a slot; the checker's inline opening line is the sentence in the seed text | 22 mutants, each caught by its own failure code: 20 of the existing-home install (record not JSON, a record key gone, an old record version, an unknown record mode, an answer gone, a second owner-zone heading, the old bytes not supplied, the import line changed, the manifest gone, the instruction file gone, slot left, two blocks, seed file edited, record missing, settings file touched, old rules rewritten, import target gone (both `seed-file-missing` and `import-target`), answer not an option, preference line gone, stray file in the home) and 2 of the inline install (text that differs from `core.md`, opening line gone): 22 of 22 |
 | K7 links | the shipped seed walks clean | a junction (Windows) or symlink inside a seed copy is refused by name when the manifest is built, the outside file is not shipped and is untouched; `UNDT` when a link cannot be created |
-| K8 undo | Part A8 done literally on a home with rules (owner zone kept, and full removal) and on an empty home: `check_undo` reports 0 failures in all three | 6 mutants, each caught by its own code: seed folder left, marker lines left, an earlier file changed, the old rules rewritten, a stray file, other text left after the owner zone: 6 of 6 |
+| K8 undo | Part A8 done literally on a home with rules (owner zone kept, and full removal), on an empty home and on an inline-mode install: `check_undo` reports 0 failures in all four | 9 mutants, each caught by its own code: seed folder left, marker lines left, a bare import line left, an earlier file changed, the old rules rewritten, a stray file, other text after the owner zone, a line before it, the inline `core.md` text left: 9 of 9 |
 
 Exit 0 when every control is ok (`UNDT` is counted, not hidden), 1 when one failed, 2 when it could not run.
 The checks are the functions of `verify/seedkit.py`; the controls are in `verify/run_controls.py`. Exact line
@@ -176,10 +177,11 @@ numbers: `docs/EVIDENCE.md` "Enforcement map".
 
 ## 9. Declared edits in `reference-impl/` (everything else is byte-identical to the origin)
 
-`reference-impl/` holds seven origin files at origin commit 2c1acbe (`CLAUDE.md`, `PHILOSOPHY.md`, `ops/OPS.md`,
-`ops/00-maintenance-core.md`, `ops/10-command-loop.md`, `ops/20-dispatch.md`, `ops/30-judgment.md`; 131,202 B). The
-maintainer's release script applies exactly these edits and checks that each hit count matches; the original strings
-are held there, not here. `.gitattributes` marks the folder `-text` so no line-ending conversion touches it.
+`reference-impl/` holds seven origin files at origin commit 747c38a (`CLAUDE.md`, `PHILOSOPHY.md`, `ops/OPS.md`,
+`ops/00-maintenance-core.md`, `ops/10-command-loop.md`, `ops/20-dispatch.md`, `ops/30-judgment.md`; 132,051 B).
+Between v1.0.0 (origin 2c1acbe) and v1.0.1 the origin changed one of them: 11 lines added to `ops/10-command-loop.md`.
+The maintainer's release script applies exactly these edits and checks that each hit count matches (it did, at
+747c38a); the original strings are held there, not here. `.gitattributes` marks the folder `-text` so no line-ending conversion touches it.
 
 | id | file | what changed | count |
 |---|---|---|---|

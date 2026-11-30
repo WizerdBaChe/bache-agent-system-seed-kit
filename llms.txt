@@ -24,7 +24,7 @@ Start at AGENTS.md. Pin a release tag, not main: v1.0.1, https://github.com/Wize
 ## Run
 
 - [verify/run_controls.py](verify/run_controls.py): `python -X utf8 verify/run_controls.py <new-empty-dir>`; eight two-sided controls, every line must end in `-> ok`
-- [verify/seedkit.py](verify/seedkit.py): `check-seed`, `check-install <config-home>`, `snapshot`, `reference-install`, `manifest`; installing by hand needs none of it
+- [verify/seedkit.py](verify/seedkit.py): `check-seed`, `check-install <config-home>`, `check-undo <config-home>`, `snapshot`, `reference-install`, `manifest`; installing by hand needs none of it
 
 ## The seed
 

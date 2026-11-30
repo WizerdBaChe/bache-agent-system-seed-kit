@@ -132,7 +132,7 @@ Regenerate the images: from the repo root, `python -X utf8 docs/assets/build_ass
 A fix release, no new capability. It comes from two outside reads: one reader compared `reference-impl/` file by file with their own rule set, and another reader's agent checked `verify/` line by line.
 
 - **Rules:** a rule-file edit always reaches the maintenance rules (the trigger in `core.md` is now "changing any rule file", no longer only the routing table read for multi-step work); `ops/30-judgment.md` regains three conditions the condensation dropped; `ops/OPS.md` hard rule 1 names its exceptions; on upgrade a file that differs only in line endings (CRLF) does not count as edited by you.
-- **Checks:** every branch the line-by-line read found without its own broken sample now has one, and a new undo check (K8).
+- **Checks:** every failure code now has its own broken sample (one last-resort guard excepted, with the reason in `docs/EVIDENCE.md`), and a new undo check (K8).
 - **Measured for the first time:** a new conversation really loads `core.md` ([`verify/load_run.txt`](verify/load_run.txt), with a control whose `core.md` was removed); one undo drill.
 - **Upgrading from v1.0.0:** Part C of `seed/SETUP-AND-UPGRADE.md`; the folder name, the marker lines and the record keys are unchanged.
 

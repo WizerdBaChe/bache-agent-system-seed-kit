@@ -1,7 +1,8 @@
 This repository is dual-licensed by content type.
 
 - Code — every `.py` and `.mjs` file (`verify/seedkit.py`, `verify/run_controls.py` and the scripts under
-  `docs/assets/` that regenerate the README images) — is licensed under the MIT License below.
+  `docs/assets/` that regenerate the README images) and the `.html` and `.css` sources under `docs/assets/src/`
+  that those scripts render into the images — is licensed under the MIT License below.
 - Documentation and other content — Markdown files (the rule text under `seed/` and `reference-impl/`, specs,
   records), the seed's data files (`seed/questions.json`, `seed/SEED-MANIFEST.json`), text lists and images — is
   licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0); see `LICENSE-DOCS`.

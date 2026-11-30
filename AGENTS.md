@@ -9,9 +9,9 @@
   the install questions with defaults (`seed/questions.json`), the owner-zone template
   (`seed/owner-zone.template.md`), the setup-and-upgrade rule set (`seed/SETUP-AND-UPGRADE.md`), personalisation
   directions (`seed/PERSONALIZE.md`), growth stages (`seed/GROW.md`) and a hash manifest
-  (`seed/SEED-MANIFEST.json`): 12 files plus the manifest, 52,435 B without the manifest. `reference-impl/` is read-only reference
+  (`seed/SEED-MANIFEST.json`): 12 files plus the manifest, 52,411 B without the manifest. `reference-impl/` is read-only reference
   material: seven files of the author's live config, byte copies apart from the declared edits listed in
-  `docs/BUILD-SPEC.md` section 9. `verify/` holds two Python scripts, three recorded runs and the list of origin
+  `docs/BUILD-SPEC.md` section 9. `verify/` holds two Python scripts, four recorded runs and the list of origin
   paths that are not shipped. Index: `llms.txt`.
 - **No hook, no tool, no skill, no memory ships.** The seed is smaller than the author's own system on purpose:
   text cannot break on a path, a missing program or another operating system.
@@ -40,7 +40,7 @@
 - **Network and side effects:** none by the repository's code. The scripts make no network call, read no config
   home you did not name, and (with `run_controls.py`) write only inside the empty scratch folder you name and remove it
   afterwards, apart from Python's own bytecode cache folder beside the scripts; on Windows control K7 also runs `cmd /c mklink /J` and `rmdir` inside that folder. `seedkit.py
-  reference-install` writes into the folder you give it; `check-seed`, `snapshot` and `check-install` only read.
+  reference-install` writes into the folder you give it; `check-seed`, `snapshot`, `check-install` and `check-undo` only read.
   Installing the seed by hand (`seed/SETUP-AND-UPGRADE.md`) needs no script, no Python and no git.
 - **If you only read and do not execute:** read `docs/EVIDENCE.md`, then `verify/controls_run.txt`,
   `verify/fresh_clone_run.txt`, `verify/drill_run.txt` and `verify/load_run.txt` as the result records, then `seed/SETUP-AND-UPGRADE.md`, `seed/core.md` and `docs/BUILD-SPEC.md`. Everything below is addressed to
