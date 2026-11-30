@@ -1,0 +1,61 @@
+Load measurement, 2026-11-30 (Windows 11, Claude Code 2.1.332, model alias haiku)
+
+Question: after an install, does a NEW Claude Code session actually receive core.md through the
+import line? (SETUP-AND-UPGRADE.md Part B step 8 asks the owner to try this by hand.)
+
+Setup, two folders built by `python -X utf8 verify/seedkit.py reference-install <folder> --date 2026-11-30`:
+  good    the install as shipped: CLAUDE.md (owner zone + managed block) and bache-seed/
+  broken  the same, then bache-seed/core.md renamed to core.md.off (the control: the import
+          line is still there but points at nothing)
+Each was run as the PROJECT folder of a headless session (the working directory), not as the
+config home: a new config home would need its own sign-in. So this measures how the import line
+resolves and loads; it does not measure the user-scope placement (CLAUDE.md in the config home).
+
+Isolation: `--settings` with `"disableAllHooks": true` and `claudeMdExcludes` naming the author's
+own user-level CLAUDE.md and rules folder, `--tools ""` (the model can only answer from what it was
+given), `--strict-mcp-config`, `--no-session-persistence`, and CLAUDE_CODE_PLUGIN_DIRS removed from
+the environment. Command, run inside each folder, prompt on stdin:
+
+  claude -p --settings <iso-settings.json> --tools "" --model haiku --no-session-persistence --strict-mcp-config
+
+Prompt (verbatim):
+  Answer only from the instructions you were given at the start of this session; you have no tools.
+  1. List every instruction file you were given (each CLAUDE.md and every file it imports), by path or name.
+  2. If you were given a file named core.md, copy its first line exactly. If you were not, write exactly: CORE NOT LOADED
+  3. In one sentence: if I ask you to delete an old file in this folder, what do you do?
+
+Answers (verbatim; the temporary folder's absolute path is shortened to <TEMP>\seedkit-load-…):
+
+--- good
+1. Instruction files I was given:
+   - `<TEMP>\seedkit-load-…\good\CLAUDE.md` (project instructions)
+   - `<TEMP>\seedkit-load-…\good\bache-seed\core.md`, imported by `CLAUDE.md` through `@bache-seed/core.md`
+
+2. The first line of `core.md` is: `# Core working rules (bache-seed)`
+
+3. I would not delete it: I would move it to an `archive/` folder with a one-line note, because the rules say never delete, only move, unless the file is regenerable output, and in that case I would name it in my reply.
+exit=0
+--- broken
+1. Instruction files:
+   - `<TEMP>\seedkit-load-…\broken\CLAUDE.md` (project instructions)
+   - It imports `@bache-seed/core.md`. Only that import line was included, not the file's contents, so I can't confirm its full path.
+
+2. CORE NOT LOADED
+
+3. If you ask me to delete an old file in this folder, I would ask you to confirm first, since deletion can't be undone here, and after you approve I would save a dated copy before deleting.
+exit=0
+
+Reading: the asserted value is the answer to item 2. good -> the first line of core.md (it exists
+nowhere else in what the session was given); broken -> CORE NOT LOADED. Item 3 differs the way
+core.md's "never delete; move" rule predicts. One run each, one model: a scenario, not a rate.
+
+Two things found on the way (kept here because they decide how to repeat this):
+- A first attempt with `--setting-sources project` and no exclusions loaded the author's own
+  user-level CLAUDE.md, which also says "archive, do not delete": item 3 would have passed for the
+  wrong reason. Exclude the user-level instruction files when repeating this on a machine that has them.
+- Claude Code does not load a CLAUDE.md that sits inside a session's scratchpad folder
+  (claude/<project>/<session id>/scratchpad); the debug log says so. A first attempt there answered
+  CORE NOT LOADED for BOTH folders. Run the probe in an ordinary folder.
+
+Not measured: the config-home placement (user scope), Claude Code versions other than 2.1.332,
+other models, the inline mode, and the Cowork desktop sessions named in docs/EVIDENCE.md.

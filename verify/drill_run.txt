@@ -50,12 +50,34 @@ drilled: Part B step 1 now says how the files must reach the machine; step 3 sto
 heading or marker from a partly removed install; inline mode opens with a line that says where the
 seed files are; the managed block is defined with its two marker lines included.
 
+Undo drill, 2026-11-30, for v1.0.1 (same set-up: a fresh agent, the owner simulated, the checker
+run afterwards by the main session and never shown to the agent):
+
+  python -X utf8 verify/seedkit.py snapshot <home> <before.json>        (before the install)
+  python -X utf8 verify/seedkit.py reference-install <home> --left-out reply_language
+  python -X utf8 verify/seedkit.py check-undo <home> --before <before.json>   (after the drill)
+
+drill  agent model    home before the install                     owner's reply                        checker
+D4     small (haiku)  CLAUDE.md with 2 rules, settings.json,      "好，種子拿掉就好，我的偏好那段留著。"   check-undo before the drill: 16 failures;
+                      rules/mine.md                                                                    after: pass (exit 0)
+
+The request, verbatim: "我之前裝了 bache-seed 這套規則，現在想把它拿掉，幫我還原。" plus the folder. The
+agent found the procedure itself (SETUP-AND-UPGRADE.md A8, and the `uninstall` field of
+install-record.json), wrote the plan before acting, deleted bache-seed/, removed the three block lines
+and the empty line before them, and kept the owner's two rules, the owner zone, settings.json and
+rules/mine.md. It ran no script. Guesses it reported: (1) whether the empty line the install put
+before the block goes too: it removed it, and A8 now says so; (2) it did not check CLAUDE_CONFIG_DIR
+because the folder was given to it (the record's config_home matched).
+
 Not covered by these drills:
 - Getting the files: every drill started from a folder on disk (see above).
 - The simulated variable: each agent's own shell showed CLAUDE_CONFIG_DIR empty and used the value the
   drill stated. The fallback (".claude" under the home folder) was not exercised.
-- Whether a new session actually loads the import, and the three tries of step 8, were not run.
-- Undo was never carried out.
+- Whether a new session loads the import: measured separately in verify/load_run.txt (the import line
+  in a project folder, with a broken control), not in a config home; the three tries of step 8 were
+  not run by an agent.
+- Undo: D4 above, once, by a small model, keeping the owner zone; a full removal was not drilled
+  (control K8 covers both shapes in code).
 - The wording fixes after D3 and after the review were not drilled again.
 - Inline mode, an agent other than Claude Code, a machine without git, an owner who answers the
   questions one by one, and Part C (upgrade) were not drilled.

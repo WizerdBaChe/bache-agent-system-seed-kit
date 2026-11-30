@@ -35,7 +35,8 @@ marker, both marker lines included (three lines in all, unless inline mode is us
   any settings file, and runs nothing from this folder.
 - **A8. Every install leaves a record** (`install-record.json` in the seed folder) and can be
   undone in two actions: delete the seed folder, remove the managed block (its two marker
-  lines and everything between them). The record says so.
+  lines and everything between them, and the one empty line the install put just before it).
+  The record says so.
   The owner zone stays, because it is the owner's; removing that section too is a full removal.
 - **A9. A step is done when its acceptance line holds,** checked by looking, not assumed.
 
