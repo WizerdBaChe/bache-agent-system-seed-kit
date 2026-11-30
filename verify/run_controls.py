@@ -46,75 +46,107 @@ def codes(fails: list[str]) -> list[str]:
 def k1(scratch: Path) -> None:
     good = sk.check_cites(sk.SEED)
     m = copy_seed(scratch, "k1")
+    planted = ["`ops/40-maintenance.md`", "`../../outside.md`", "[the old notes](notes/old.md)",
+               "`ops/99-gone.md#R3`", "[a rule](ops/98-gone.md#R2)"]
     with (m / "core.md").open("a", encoding="utf-8", newline="\n") as f:
-        f.write("\nSee `ops/40-maintenance.md` and `../../outside.md`.\n")
+        f.write("\nSee " + ", ".join(planted) + ".\n")
     bad = sk.check_cites(m)
-    report("K1", "every cited file is a seed file", f"{len(good)} dangling", f"{len(bad)} dangling (2 planted)",
-           len(good) == 0 and len(bad) == 2)
+    report("K1", "every cited file is a seed file (backticked name, Markdown link, #anchor)", f"{len(good)} dangling",
+           f"{len(bad)} dangling ({len(planted)} planted)", len(good) == 0 and len(bad) == len(planted))
 
 
 def k2(scratch: Path) -> None:
     good = sk.check_machine(sk.SEED)
     m = copy_seed(scratch, "k2")
+    planted = ["look in E:\\data\\x", "and ~/notes", "run `tools/foo/bar.py`", "set NOTES=~/notes", "see [~/notes]",
+               "under $HOME/notes", "under %USERPROFILE%\\notes", "under $env:USERPROFILE\\notes", "under /mnt/c/notes"]
     with (m / "GROW.md").open("a", encoding="utf-8", newline="\n") as f:
-        f.write("\nlook in E:\\data\\x\nand ~/notes\nrun `tools/foo/bar.py`\n")
+        f.write("\n" + "\n".join(planted) + "\n")
     bad = sk.check_machine(m)
-    report("K2", "no machine path, no cite of tooling", f"{len(good)} hits", f"{len(bad)} hits (3 planted lines)",
-           len(good) == 0 and len(bad) == 3)
+    report("K2", "no machine path, no cite of tooling", f"{len(good)} hits",
+           f"{len(bad)} hits ({len(planted)} planted lines)", len(good) == 0 and len(bad) == len(planted))
 
 
 def k3(scratch: Path) -> None:
     good = sk.check_questions(sk.SEED)
     q = sk.load_questions(sk.SEED)
     asked = [x["id"] for x in q["questions"] if x["mode"] == "ask"]
-    caught: dict[str, list[str]] = {}
+    caught: dict[str, tuple[str, list[str]]] = {}
 
-    def mutate(name: str, fn) -> None:
+    def mutate(name: str, want: str, fn) -> None:
         m = copy_seed(scratch, "k3-" + name.replace(":", "-"))
         data = json.loads((m / "questions.json").read_text(encoding="utf-8"))
         fn(data, m)
         (m / "questions.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-        caught[name] = codes(sk.check_questions(m))
+        caught[name] = (want, codes(sk.check_questions(m)))
+
+    def relabel(data, qid, option, zh, en):
+        lab = next(z for z in data["questions"] if z["id"] == qid)["options"][option]["label"]
+        lab["zh-TW"], lab["en"] = zh(lab["zh-TW"]), en(lab["en"])
 
     for qid in asked:                                    # derived from the artifact: every asked question
+        x0 = next(z for z in q["questions"] if z["id"] == qid)
+        other = next(o for o in x0["options"] if o != x0["default"])
+
         def drop_default(data, m, qid=qid):
             x = next(z for z in data["questions"] if z["id"] == qid)
             del x["options"][x["default"]]
-        mutate(f"default-gone:{qid}", drop_default)
-
-        def unmark(data, m, qid=qid):
-            x = next(z for z in data["questions"] if z["id"] == qid)
-            lab = x["options"][x["default"]]["label"]
-            lab["zh-TW"], lab["en"] = lab["zh-TW"].replace("建議", ""), lab["en"].replace("recommended", "")
-        mutate(f"unmarked:{qid}", unmark)
+        mutate(f"default-gone:{qid}", "question-default", drop_default)
+        mutate(f"unmarked:{qid}", "question-recommended", lambda d, m, qid=qid, o=x0["default"]: relabel(
+            d, qid, o, lambda s: s.replace(sk.REC_MARK["zh-TW"], ""), lambda s: s.replace(sk.REC_MARK["en"], "")))
+        mutate(f"negated-mark:{qid}", "question-recommended", lambda d, m, qid=qid, o=x0["default"]: relabel(
+            d, qid, o, lambda s: s.replace("（建議）", "（不建議）"), lambda s: s.replace("(recommended)", "(not recommended)")))
+        mutate(f"second-marked:{qid}", "question-recommended", lambda d, m, qid=qid, o=other: relabel(
+            d, qid, o, lambda s: s + sk.REC_MARK["zh-TW"], lambda s: s + " " + sk.REC_MARK["en"]))
 
     def one_more(data, m):
+        # a well-formed extra asked question WITH its slot, so only the count limit can catch it
         extra = json.loads(json.dumps(next(z for z in data["questions"] if z["mode"] == "ask")))
         extra["id"] = "extra"
         data["questions"].append(extra)
-    mutate("one-question-too-many", one_more)
+        with (m / "owner-zone.template.md").open("a", encoding="utf-8", newline="\n") as f:
+            f.write("- {{extra}}\n")
+    mutate("one-question-too-many", "question-count", one_more)
 
     def stray_slot(data, m):
         with (m / "owner-zone.template.md").open("a", encoding="utf-8", newline="\n") as f:
             f.write("- {{favourite_colour}}\n")
-    mutate("slot-without-question", stray_slot)
+    mutate("slot-without-question", "slot-unknown", stray_slot)
 
-    missed = [n for n, c in caught.items() if not c]
+    # each planted defect must be caught by ITS OWN code; the count limit by nothing else (removing it must turn red)
+    missed = [n for n, (want, got) in caught.items()
+              if want not in got or (n == "one-question-too-many" and got != [want])]
     report("K3", "a beginner can answer every question (default, marked recommendation, two languages, small batch)",
            f"{len(good)} failures; {len(asked)} asked of max {q['max_asked']}",
            f"{len(caught) - len(missed)} of {len(caught)} planted defects caught", len(good) == 0 and not missed)
     for n in missed:
-        print(f"   not caught: {n}")
+        print(f"   not caught by its own code alone: {n} (want {caught[n][0]}, codes seen: {caught[n][1]})")
 
 
 def k4(scratch: Path) -> None:
     good, line = sk.check_budgets(sk.SEED)
-    m = copy_seed(scratch, "k4")
-    with (m / "core.md").open("a", encoding="utf-8", newline="\n") as f:
-        f.write("x" * (sk.CORE_MAX_BYTES + 1) + "\n")
-    bad, bad_line = sk.check_budgets(m)
-    report("K4", "size budgets", f"{len(good)} over ({line})", f"{len(bad)} over ({bad_line.split(';')[0]})",
-           len(good) == 0 and len(bad) >= 1)
+    core = (sk.SEED / "core.md").read_bytes()
+    total = sum(len(b) for b in sk.seed_files(sk.SEED).values())
+
+    def grow(name: str, rel: str, data: bytes) -> list[str]:
+        m = copy_seed(scratch, "k4-" + name)
+        with (m / rel).open("ab") as f:
+            f.write(data)
+        return codes(sk.check_budgets(m)[0])
+
+    # magnitudes come from the shipped seed: each mutant crosses exactly one limit
+    rows = [
+        ("core-bytes", "budget-core-bytes", grow("core-bytes", "core.md", b"x" * (sk.CORE_MAX_BYTES - len(core) + 1))),
+        ("core-lines", "budget-core-lines", grow("core-lines", "core.md", b"\n" * (sk.CORE_MAX_LINES - core.count(b"\n") + 1))),
+        ("one-ops-file", "budget-ops", grow("one-ops-file", "ops/OPS.md",
+                                            b"x" * (sk.OPS_MAX_BYTES - len((sk.SEED / "ops/OPS.md").read_bytes()) + 1))),
+        ("seed-total", "budget-total", grow("seed-total", "PHILOSOPHY.md", b"x" * (sk.SEED_MAX_BYTES - total + 1))),
+    ]
+    missed = [(n, got) for n, want, got in rows if got != [want]]
+    report("K4", "size budgets (core bytes, core lines, each ops file, seed total)", f"{len(good)} over ({line})",
+           f"{len(rows) - len(missed)} of {len(rows)} limits caught alone by their own code", len(good) == 0 and not missed)
+    for n, got in missed:
+        print(f"   not caught alone: {n} (codes seen: {got})")
 
 
 def k5(scratch: Path) -> None:
@@ -129,9 +161,15 @@ def k5(scratch: Path) -> None:
         p.write_bytes(bytes(b))
         named += sk.check_manifest(m, None) == [f"FAIL manifest-mismatch {rel}"]
     top = sk.changelog_version(sk.REPO)
+    # the version side: a change log whose top entry is another version
+    fake = scratch / "k5-repo"
+    fake.mkdir()
+    (fake / "CHANGELOG.md").write_text("# Changelog\n\n## v9.9.9 - 2000-01-01\n", encoding="utf-8")
+    ver = codes(sk.check_manifest(sk.SEED, fake))
     report("K5", "manifest equals the files; version is the change log's top entry",
-           f"{len(good)} mismatches, version {top}", f"{named} of {len(files)} one-byte changes named by file",
-           len(good) == 0 and named == len(files))
+           f"{len(good)} mismatches, version {top}",
+           f"{named} of {len(files)} one-byte changes named by file; change log at 9.9.9 -> {ver}",
+           len(good) == 0 and named == len(files) and ver == ["manifest-version"])
 
 
 def k6(scratch: Path) -> None:
@@ -160,13 +198,13 @@ def k6(scratch: Path) -> None:
     note_in_seed = sk.INLINE_NOTE in (sk.SEED / "SETUP-AND-UPGRADE.md").read_text(encoding="utf-8")
     good_ok = not f1 and not f2 and not f3 and kept and note_in_seed
 
-    def mutant(name: str, want: str, fn, inline: bool = False) -> tuple[str, bool, list[str]]:
+    def mutant(name: str, want: str | tuple[str, ...], fn, inline: bool = False) -> tuple[str, bool, list[str]]:
         h = scratch / ("m-" + name)
         shutil.copytree(s3 if inline else s2, h)
         fn(h)
         got = codes(sk.check_install(h, before={}, before_instruction=None) if inline
                     else sk.check_install(h, before=snap, before_instruction=prev))
-        return name, want in got, got
+        return name, all(w in got for w in ((want,) if isinstance(want, str) else want)), got
 
     def sub(h: Path, a: str, b: str) -> None:
         p = h / "CLAUDE.md"
@@ -183,7 +221,7 @@ def k6(scratch: Path) -> None:
         mutant("record-missing", "record-missing", lambda h: (h / sk.FOLDER / sk.RECORD).unlink()),
         mutant("settings-touched", "touched-existing", lambda h: (h / "settings.json").write_text('{"theme": "light"}\n', encoding="utf-8")),
         mutant("old-rules-rewritten", "prefix-changed", lambda h: sub(h, "- Always answer in English.", "- Always answer in French.")),
-        mutant("import-target-gone", "seed-file-missing", lambda h: (h / sk.FOLDER / "core.md").unlink()),
+        mutant("import-target-gone", ("seed-file-missing", "import-target"), lambda h: (h / sk.FOLDER / "core.md").unlink()),
         mutant("answer-not-an-option", "answer-not-an-option",
                lambda h: (h / sk.FOLDER / sk.RECORD).write_text(
                    (h / sk.FOLDER / sk.RECORD).read_text(encoding="utf-8").replace('"autonomy": "balanced"', '"autonomy": "whatever"'),
@@ -239,6 +277,78 @@ def k7(scratch: Path) -> None:
            clean_ok and refused and "linked" in named and "linked/secret.md" not in loose and (outside / "secret.md").is_file())
 
 
+def undo_as_written(h: Path, full: bool = False) -> None:
+    """SETUP Part A8 done literally: delete the seed folder, then remove the lines from the begin marker to
+    the end marker, both included; with full=True the owner zone goes too (a full removal)."""
+    shutil.rmtree(h / sk.FOLDER)
+    p = h / sk.INSTRUCTION
+    lines = p.read_text(encoding="utf-8").split("\n")
+    b = next(i for i, x in enumerate(lines) if x.startswith(sk.BEGIN))
+    e = next(i for i, x in enumerate(lines) if x == sk.END)
+    del lines[b:e + 1]
+    if full:
+        z = next(i for i, x in enumerate(lines) if x == sk.ZONE_HEADING)
+        del lines[z:]
+    text = "\n".join(lines).rstrip("\n")
+    p.write_text(text + "\n" if text else "", encoding="utf-8", newline="\n")
+
+
+def k8(scratch: Path) -> None:
+    """A8: the two undo actions leave every earlier file as it was and the instruction file as its old bytes
+    plus, at most, the owner zone."""
+    def home_with_rules(name: str) -> tuple[Path, dict, bytes]:
+        h = scratch / name
+        (h / "rules").mkdir(parents=True)
+        (h / "CLAUDE.md").write_text("# My rules\n\n- Never touch the folder Archive2019.\n", encoding="utf-8", newline="\n")
+        (h / "settings.json").write_text('{"theme": "dark"}\n', encoding="utf-8")
+        (h / "rules" / "mine.md").write_text("# mine\n", encoding="utf-8")
+        snap, prev = sk.snapshot(h), (h / "CLAUDE.md").read_bytes()
+        sk.reference_install(sk.SEED, h, date="2000-01-01")
+        return h, snap, prev
+
+    good = {}
+    for name, full in (("keep-zone", False), ("full", True)):
+        h, snap, prev = home_with_rules("u-" + name)
+        undo_as_written(h, full)
+        good[name] = sk.check_undo(h, snap, prev)
+    e = scratch / "u-empty"                                # an instruction file the install itself created
+    sk.reference_install(sk.SEED, e, date="2000-01-01")
+    undo_as_written(e)
+    good["empty-home"] = sk.check_undo(e, {}, None)
+
+    def mutant(name: str, want: str, fn) -> tuple[str, bool, list[str]]:
+        h, snap, prev = home_with_rules("um-" + name)
+        undo_as_written(h)
+        fn(h)
+        got = codes(sk.check_undo(h, snap, prev))
+        return name, want in got, got
+
+    def text_sub(h: Path, a: str, b: str) -> None:
+        p = h / sk.INSTRUCTION
+        p.write_text(p.read_text(encoding="utf-8").replace(a, b, 1), encoding="utf-8", newline="\n")
+
+    rows = [
+        mutant("folder-left", "undo-folder-left", lambda h: sk.reference_install(sk.SEED, scratch / "um-src", date="2000-01-01")
+               or shutil.copytree(scratch / "um-src" / sk.FOLDER, h / sk.FOLDER)),
+        mutant("only-import-line-removed", "undo-block-left", lambda h: (h / sk.INSTRUCTION).open("a", encoding="utf-8", newline="\n")
+               .write(sk.BEGIN + " (x) -->\n" + sk.END + "\n")),
+        mutant("settings-touched", "touched-existing", lambda h: (h / "settings.json").write_text("{}\n", encoding="utf-8")),
+        mutant("old-rules-rewritten", "prefix-changed", lambda h: text_sub(h, "Archive2019", "Archive2020")),
+        mutant("stray-file-left", "wrote-outside", lambda h: (h / "install-notes.txt").write_text("x", encoding="utf-8")),
+        mutant("other-text-left", "undo-extra", lambda h: (h / sk.INSTRUCTION).open("a", encoding="utf-8", newline="\n")
+               .write("\n## Something else\n")),
+    ]
+    missed = [(n, got) for n, hit, got in rows if not hit]
+    report("K8", "undo as SETUP A8 writes it: home with rules (owner zone kept, and full removal), empty home",
+           " + ".join(f"{k} {len(v)} failures" for k, v in good.items()),
+           f"{len(rows) - len(missed)} of {len(rows)} planted defects caught by their own code",
+           not any(good.values()) and not missed)
+    for line in (x for v in good.values() for x in v):
+        print("   " + line)
+    for n, got in missed:
+        print(f"   not caught: {n} (codes seen: {got})")
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__)
@@ -254,7 +364,7 @@ def main() -> int:
     scratch.mkdir(parents=True, exist_ok=True)
     print(f"python {sys.version.split()[0]} on {sys.platform}; seed version {sk.changelog_version(sk.REPO)}")
     try:
-        for k in (k1, k2, k3, k4, k5, k6, k7):
+        for k in (k1, k2, k3, k4, k5, k6, k7, k8):
             k(scratch)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)

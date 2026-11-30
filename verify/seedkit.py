@@ -4,6 +4,7 @@
     python -X utf8 verify/seedkit.py check-seed                 the seed's own properties (K1-K5)
     python -X utf8 verify/seedkit.py snapshot <config-home> <out.json>
     python -X utf8 verify/seedkit.py check-install <config-home> [--before <snapshot.json>]
+    python -X utf8 verify/seedkit.py check-undo <config-home> --before <snapshot.json>   (taken before the install)
     python -X utf8 verify/seedkit.py reference-install <config-home> [--mode import|inline]
                                      [--answer id=value]... [--left-out id]... [--date YYYY-MM-DD]
 
@@ -47,12 +48,21 @@ SEED_MAX_BYTES = 65536
 # names a seed file may cite that are not seed files: the owner's instruction file and the
 # record the install writes
 CITE_NOT_SEED = {"CLAUDE.md", RECORD}
-CITE = re.compile(r"`@?((?:\.\./)*[\w./-]*[\w-]+\.(?:md|json))`")
+# a cite is a .md/.json name in backticks or the target of a Markdown link, with an optional #anchor
+CITES = [
+    re.compile(r"`@?((?:\.\./)*[\w./-]*[\w-]+\.(?:md|json))(?:#[\w.-]*)?`"),
+    re.compile(r"\]\(((?:\.\./)*[\w./-]*[\w-]+\.(?:md|json))(?:#[\w.-]*)?\)"),
+]
 MACHINE = [
     ("drive-path", re.compile(r"\b[A-Za-z]:[\\/]")),
-    ("home-path", re.compile(r"(?:^|[\s`(\"'])~[\\/]|/home/\w+|/Users/\w+|\\Users\\\w+")),
+    # ~ followed by a slash, after anything that is not a word character (=~/x, [~/x], (~/x), `~/x`)
+    ("home-path", re.compile(r"(?:^|[^\w~])~[\\/]|/home/\w+|/Users/\w+|\\Users\\\w+|/mnt/[a-z]/")),
+    ("env-path", re.compile(r"\$HOME\b|\$\{HOME\}|\$env:(?:USERPROFILE|HOME|APPDATA|LOCALAPPDATA)\b"
+                            r"|%(?:USERPROFILE|HOMEPATH|APPDATA|LOCALAPPDATA)%", re.I)),
     ("tooling-path", re.compile(r"`(?:tools|hooks|skills|rules|scripts)/[\w./-]+`")),
 ]
+# the default option's label ends with exactly this mark; "（不建議）" / "(not recommended)" is not it
+REC_MARK = {"zh-TW": "（建議）", "en": "(recommended)"}
 RECORD_KEYS = ("kit", "version", "installed", "config_home", "resolved_by", "mode", "instruction_file",
                "instruction_file_existed", "answers", "answered_by", "left_out", "conflicts", "files",
                "owner_modified", "uninstall")
@@ -111,7 +121,8 @@ def check_cites(seed: Path) -> list[str]:
     root = seed.resolve()
     for rel, data in seed_files(seed).items():
         here = (seed / rel).parent
-        for m in CITE.finditer(data.decode("utf-8")):
+        text = data.decode("utf-8")
+        for m in (m for rx in CITES for m in rx.finditer(text)):
             tok = m.group(1)
             if "<" in tok or "*" in tok:
                 continue
@@ -181,9 +192,13 @@ def check_questions(seed: Path) -> list[str]:
                 for name, o in (opts or {}).items():
                     if not o.get("label", {}).get(lang):
                         fails.append(f"FAIL question-wording {i}.{name}: no {lang} label")
-            d = (opts or {}).get(x.get("default"), {}).get("label", {})
-            if "建議" not in d.get("zh-TW", "") or "recommended" not in d.get("en", ""):
-                fails.append(f"FAIL question-recommended {i}: the default option is not marked as recommended")
+            for name, o in (opts or {}).items():
+                lab = o.get("label", {})
+                marked = [lang for lang, mark in REC_MARK.items() if lab.get(lang, "").endswith(mark)]
+                if name == x.get("default") and len(marked) != len(REC_MARK):
+                    fails.append(f"FAIL question-recommended {i}: the default option is not marked as recommended")
+                elif name != x.get("default") and marked:
+                    fails.append(f"FAIL question-recommended {i}.{name}: an option that is not the default is marked")
     slots = SLOT.findall((seed / "owner-zone.template.md").read_text(encoding="utf-8"))
     for s in slots:
         if s != "install_date" and s not in ids:
@@ -204,14 +219,17 @@ def check_budgets(seed: Path) -> tuple[list[str], str]:
     files = seed_files(seed)
     core = files["core.md"]
     lines = core.count(b"\n")
-    if len(core) > CORE_MAX_BYTES or lines > CORE_MAX_LINES:
-        fails.append(f"FAIL budget core.md {len(core)} B / {lines} lines > {CORE_MAX_BYTES} B / {CORE_MAX_LINES} lines")
+    if len(core) > CORE_MAX_BYTES:
+        fails.append(f"FAIL budget-core-bytes core.md {len(core)} B > {CORE_MAX_BYTES} B")
+    if lines > CORE_MAX_LINES:
+        fails.append(f"FAIL budget-core-lines core.md {lines} lines > {CORE_MAX_LINES} lines")
+    for r, b in sorted(files.items()):
+        if r.startswith("ops/") and len(b) > OPS_MAX_BYTES:
+            fails.append(f"FAIL budget-ops {r} {len(b)} B > {OPS_MAX_BYTES} B")
     worst = max((len(b), r) for r, b in files.items() if r.startswith("ops/"))
-    if worst[0] > OPS_MAX_BYTES:
-        fails.append(f"FAIL budget {worst[1]} {worst[0]} B > {OPS_MAX_BYTES} B")
     total = sum(len(b) for b in files.values())
     if total > SEED_MAX_BYTES:
-        fails.append(f"FAIL budget seed total {total} B > {SEED_MAX_BYTES} B")
+        fails.append(f"FAIL budget-total seed {total} B > {SEED_MAX_BYTES} B")
     return fails, f"core.md {len(core)} B / {lines} lines; largest ops file {worst[0]} B ({worst[1]}); seed total {total} B in {len(files)} files"
 
 
@@ -400,6 +418,37 @@ def check_install(home: Path, before: dict[str, str] | None = None, before_instr
     return fails
 
 
+def check_undo(home: Path, before: dict[str, str], before_instruction: bytes | None) -> list[str]:
+    """SETUP Part A8 read off a home after an undo: the seed folder and the managed block are gone,
+    every file that existed before the install is as it was, and the instruction file is its old
+    bytes plus, at most, the owner zone (the owner may keep it; removing it too is a full removal)."""
+    fails: list[str] = []
+    if (home / FOLDER).exists():
+        fails.append(f"FAIL undo-folder-left {FOLDER}/ still exists")
+    now = snapshot(home)
+    for rel, h in before.items():
+        if rel != INSTRUCTION and now.get(rel) != h:
+            fails.append(f"FAIL touched-existing {rel} ({'removed' if rel not in now else 'changed'})")
+    for rel in now:
+        if rel not in before and rel != INSTRUCTION:
+            fails.append(f"FAIL wrote-outside {rel} (left behind by the install or the undo)")
+    instr = home / INSTRUCTION
+    raw = instr.read_bytes() if instr.is_file() else b""
+    text = raw.decode("utf-8-sig", "replace").replace("\r\n", "\n")
+    if BEGIN in text or END in text or IMPORT_LINE in text:
+        fails.append("FAIL undo-block-left a bache-seed marker or the import line is still in the instruction file")
+    prev = before_instruction or b""
+    if not raw.startswith(prev):
+        fails.append("FAIL prefix-changed the instruction file's earlier content is not an unchanged prefix")
+    else:
+        rest = raw[len(prev):].decode("utf-8", "replace").strip("\r\n")
+        if rest and not rest.startswith(ZONE_HEADING):
+            fails.append("FAIL undo-extra text other than the owner zone was left after the earlier content")
+        elif rest.count("\n## ") or rest.count(ZONE_HEADING) > 1:
+            fails.append("FAIL undo-extra the kept owner zone is followed by another section")
+    return fails
+
+
 def check_seed(seed: Path, repo: Path | None) -> tuple[list[str], str]:
     budget_fails, budget_line = check_budgets(seed)
     return (check_cites(seed) + check_machine(seed) + check_questions(seed) + budget_fails
@@ -413,6 +462,7 @@ def main() -> int:
     sub.add_parser("check-seed")
     s = sub.add_parser("snapshot"); s.add_argument("home"); s.add_argument("out")
     c = sub.add_parser("check-install"); c.add_argument("home"); c.add_argument("--before")
+    u = sub.add_parser("check-undo"); u.add_argument("home"); u.add_argument("--before", required=True)
     r = sub.add_parser("reference-install"); r.add_argument("home")
     r.add_argument("--mode", choices=("import", "inline"), default="import")
     r.add_argument("--answer", action="append", default=[]); r.add_argument("--left-out", action="append", default=[])
@@ -441,6 +491,10 @@ def main() -> int:
                 before = snap["files"]
                 prev = bytes.fromhex(snap["instruction_hex"]) if snap.get("instruction_hex") is not None else None
             fails = check_install(Path(a.home), before, prev)
+        elif a.cmd == "check-undo":
+            snap = json.loads(Path(a.before).read_text(encoding="utf-8"))
+            prev = bytes.fromhex(snap["instruction_hex"]) if snap.get("instruction_hex") is not None else None
+            fails = check_undo(Path(a.home), snap["files"], prev)
         else:
             reference_install(SEED, Path(a.home), dict(x.split("=", 1) for x in a.answer), a.left_out, a.mode, a.date)
             print(f"installed into {Path(a.home) / FOLDER}")
