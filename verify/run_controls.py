@@ -197,10 +197,13 @@ def k5(scratch: Path) -> None:
     fake.mkdir()
     (fake / "CHANGELOG.md").write_text("# Changelog\n\n## v9.9.9 - 2000-01-01\n", encoding="utf-8")
     ver = codes(sk.check_manifest(sk.SEED, fake))
+    gone = copy_seed(scratch, "k5-no-manifest")
+    (gone / sk.MANIFEST).unlink()
+    missing = codes(sk.check_manifest(gone, None))
     report("K5", "manifest equals the files; version is the change log's top entry",
            f"{len(good)} mismatches, version {top}",
-           f"{named} of {len(files)} one-byte changes named by file; change log at 9.9.9 -> {ver}",
-           len(good) == 0 and named == len(files) and ver == ["manifest-version"])
+           f"{named} of {len(files)} one-byte changes named by file; change log at 9.9.9 -> {ver}; manifest removed -> {missing}",
+           len(good) == 0 and named == len(files) and ver == ["manifest-version"] and missing == ["manifest-missing"])
 
 
 def k6(scratch: Path) -> None:
