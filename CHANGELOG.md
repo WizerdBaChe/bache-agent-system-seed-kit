@@ -10,20 +10,24 @@ rule set, and a reader's agent that checked `verify/` line by line). No new capa
   there, so a one-line rule change in an ordinary conversation reaches it too; before, only
   the `ops/OPS.md` routing table did, and that file is read for multi-step work only.
 - `seed/ops/30-judgment.md`: three conditions the condensation had dropped are back. R5: Python
-  parses with `-W error::SyntaxWarning`, because plain `py_compile` exits 0 on an invalid
-  escape. R6: write down your own pick before reading any other ranking (anchoring). R7: an
+  parses with `-W error`, because plain `py_compile` exits 0 on an invalid escape (a
+  SyntaxWarning from Python 3.12, a DeprecationWarning before it, so the flag names no class). R6: write down your own pick before reading any other ranking (anchoring). R7: an
   empty search is not proof of absence; "there is no X" names every place searched.
 - `seed/ops/OPS.md`: hard rule 1 (the coordinator does no fieldwork) now names the exceptions
   `20-dispatch.md` §1 already allowed (one file under about 50 lines, an urgent fix, a piece that
   failed twice with a worker).
 - `seed/SETUP-AND-UPGRADE.md` C2: a file that differs from the record only in line endings
   (CRLF) is not an owner edit; the shipped file is copied back over it.
-- `verify/`: K1 also reads Markdown links and `#anchor` cites; K2 also catches `=~/x`, `[~/x]`,
-  `$HOME`, `%USERPROFILE%`, `$env:USERPROFILE` and `/mnt/c`; K3 requires the exact recommended
-  mark on the default option only (a "not recommended" label no longer passes) and isolates the
-  question-count limit; K4 has one mutant per limit; K5 plants a change-log version mismatch;
-  K6 asserts both codes of a missing `core.md`. New: `seedkit.py check-undo` and control K8
-  (undo as Part A8 writes it).
+- `verify/`: K1 also reads Markdown links and cites carrying a `#anchor` (the file is checked,
+  not the anchor); K2 also catches `=~/x`, `[~/x]`, `$HOME`, `$USERPROFILE`, `%HOME%`,
+  `%USERPROFILE%`, `$env:USERPROFILE` and `/mnt/c` with or without a slash after it; K3 requires
+  the exact recommended mark on the default option only (a "not recommended" label no longer
+  passes), isolates the question-count limit, and has a mutant for every other question check
+  (duplicate id, mode, probe text, changes, wording and labels per language, a slot in a line);
+  K4 has one mutant per limit; K5 plants a change-log version mismatch; K6 asserts both codes of
+  a missing `core.md` and has a mutant for every record check, a missing answer, a second
+  owner-zone heading, old bytes not supplied and inline text that differs from `core.md`. New:
+  `seedkit.py check-undo` and control K8 (undo as Part A8 writes it, in import and inline mode).
 - Measured for the first time: a new Claude Code session loads `core.md` through the import
   line, with a control whose `core.md` was removed (`verify/load_run.txt`); an agent-led undo
   (`verify/drill_run.txt`).

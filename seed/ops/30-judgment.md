@@ -62,7 +62,7 @@ the rule. Fixed-format output is produced by a program, not typed out by a model
 | Deliverable | Minimum |
 |---|---|
 | Shell script | syntax check, a linter where one exists, one real dry run |
-| Script in a dynamic language | parses clean with warnings treated as errors, and one run on real data. Python: `python -W error::SyntaxWarning -m py_compile <file>`, because plain `py_compile` exits 0 on an invalid escape |
+| Script in a dynamic language | parses clean with warnings treated as errors, and one run on real data. Python: `python -W error -m py_compile <file>`, because plain `py_compile` exits 0 on an invalid escape (a SyntaxWarning from 3.12, a DeprecationWarning before) |
 | Rules document | search for contradictions, a fresh-context review, a read-back |
 | Unattended automation | all of the above, a before/after snapshot showing no side effect, one real run |
 | A worker's deliverable | spot-check one critical part, sign-off from a fresh context |

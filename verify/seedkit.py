@@ -56,9 +56,10 @@ CITES = [
 MACHINE = [
     ("drive-path", re.compile(r"\b[A-Za-z]:[\\/]")),
     # ~ followed by a slash, after anything that is not a word character (=~/x, [~/x], (~/x), `~/x`)
-    ("home-path", re.compile(r"(?:^|[^\w~])~[\\/]|/home/\w+|/Users/\w+|\\Users\\\w+|/mnt/[a-z]/")),
-    ("env-path", re.compile(r"\$HOME\b|\$\{HOME\}|\$env:(?:USERPROFILE|HOME|APPDATA|LOCALAPPDATA)\b"
-                            r"|%(?:USERPROFILE|HOMEPATH|APPDATA|LOCALAPPDATA)%", re.I)),
+    ("home-path", re.compile(r"(?:^|[^\w~])~[\\/]|/home/\w+|/Users/\w+|\\Users\\\w+|/mnt/[a-z](?![\w-])")),
+    ("env-path", re.compile(r"\$(?:HOME|USERPROFILE)\b|\$\{(?:HOME|USERPROFILE)\}"
+                            r"|\$env:(?:USERPROFILE|HOME|APPDATA|LOCALAPPDATA)\b"
+                            r"|%(?:USERPROFILE|HOME|HOMEPATH|APPDATA|LOCALAPPDATA)%", re.I)),
     ("tooling-path", re.compile(r"`(?:tools|hooks|skills|rules|scripts)/[\w./-]+`")),
 ]
 # the default option's label ends with exactly this mark; "（不建議）" / "(not recommended)" is not it

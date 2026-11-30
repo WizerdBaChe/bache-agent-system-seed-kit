@@ -51,7 +51,7 @@ def k1(scratch: Path) -> None:
     with (m / "core.md").open("a", encoding="utf-8", newline="\n") as f:
         f.write("\nSee " + ", ".join(planted) + ".\n")
     bad = sk.check_cites(m)
-    report("K1", "every cited file is a seed file (backticked name, Markdown link, #anchor)", f"{len(good)} dangling",
+    report("K1", "every cited file is a seed file (backticked name or Markdown link; the file, not the #anchor)", f"{len(good)} dangling",
            f"{len(bad)} dangling ({len(planted)} planted)", len(good) == 0 and len(bad) == len(planted))
 
 
@@ -59,7 +59,8 @@ def k2(scratch: Path) -> None:
     good = sk.check_machine(sk.SEED)
     m = copy_seed(scratch, "k2")
     planted = ["look in E:\\data\\x", "and ~/notes", "run `tools/foo/bar.py`", "set NOTES=~/notes", "see [~/notes]",
-               "under $HOME/notes", "under %USERPROFILE%\\notes", "under $env:USERPROFILE\\notes", "under /mnt/c/notes"]
+               "under $HOME/notes", "under %USERPROFILE%\\notes", "under $env:USERPROFILE\\notes", "under /mnt/c/notes",
+               "cd /mnt/c and look", "under $USERPROFILE/notes", "under %HOME%\\notes"]
     with (m / "GROW.md").open("a", encoding="utf-8", newline="\n") as f:
         f.write("\n" + "\n".join(planted) + "\n")
     bad = sk.check_machine(m)
@@ -112,6 +113,36 @@ def k3(scratch: Path) -> None:
         with (m / "owner-zone.template.md").open("a", encoding="utf-8", newline="\n") as f:
             f.write("- {{favourite_colour}}\n")
     mutate("slot-without-question", "slot-unknown", stray_slot)
+
+    # one mutant per remaining question check, on the first asked and the first probe question
+    def qx(data, mode):
+        return next(z for z in data["questions"] if z["mode"] == mode)
+
+    def dup_id(data, m):
+        data["questions"].append(json.loads(json.dumps(qx(data, "probe"))))
+    mutate("id-twice", "question-id", dup_id)
+    mutate("mode-unknown", "question-mode", lambda d, m: qx(d, "ask").__setitem__("mode", "maybe"))
+    mutate("probe-text-gone", "question-probe", lambda d, m: qx(d, "probe").pop("probe"))
+    mutate("changes-gone", "question-changes", lambda d, m: qx(d, "ask").pop("changes"))
+    for lang in ("zh-TW", "en"):
+        mutate(f"wording-gone:{lang}", "question-wording", lambda d, m, lang=lang: qx(d, "ask")["ask"].pop(lang))
+        mutate(f"label-gone:{lang}", "question-wording",
+               lambda d, m, lang=lang: next(iter(qx(d, "ask")["options"].values()))["label"].pop(lang))
+    mutate("line-with-slot", "question-line",
+           lambda d, m: next(iter(qx(d, "ask")["options"].values())).__setitem__("line", "- {{oops}}"))
+    mutate("default-key-gone", "question-default", lambda d, m: qx(d, "ask").pop("default"))
+
+    def one_option(data, m):
+        x = next(z for z in data["questions"] if z["mode"] == "ask" and len(z["options"]) > 2)
+        x["options"] = {x["default"]: x["options"][x["default"]]}
+    mutate("one-option-left", "question-options", one_option)
+    mutate("free-text-line-without-value", "question-line",
+           lambda d, m: next(z for z in d["questions"] if not z.get("options")).__setitem__("line", "- fixed"))
+
+    def slot_twice(data, m):
+        with (m / "owner-zone.template.md").open("a", encoding="utf-8", newline="\n") as f:
+            f.write("- {{%s}}\n" % qx(data, "ask")["id"])
+    mutate("slot-twice", "slot-count", slot_twice)
 
     # each planted defect must be caught by ITS OWN code; the count limit by nothing else (removing it must turn red)
     missed = [n for n, (want, got) in caught.items()
@@ -198,12 +229,13 @@ def k6(scratch: Path) -> None:
     note_in_seed = sk.INLINE_NOTE in (sk.SEED / "SETUP-AND-UPGRADE.md").read_text(encoding="utf-8")
     good_ok = not f1 and not f2 and not f3 and kept and note_in_seed
 
-    def mutant(name: str, want: str | tuple[str, ...], fn, inline: bool = False) -> tuple[str, bool, list[str]]:
+    def mutant(name: str, want: str | tuple[str, ...], fn, inline: bool = False,
+               no_prev: bool = False) -> tuple[str, bool, list[str]]:
         h = scratch / ("m-" + name)
         shutil.copytree(s3 if inline else s2, h)
         fn(h)
         got = codes(sk.check_install(h, before={}, before_instruction=None) if inline
-                    else sk.check_install(h, before=snap, before_instruction=prev))
+                    else sk.check_install(h, before=snap, before_instruction=None if no_prev else prev))
         return name, all(w in got for w in ((want,) if isinstance(want, str) else want)), got
 
     def sub(h: Path, a: str, b: str) -> None:
@@ -212,8 +244,26 @@ def k6(scratch: Path) -> None:
         assert a in t, a
         p.write_text(t.replace(a, b, 1), encoding="utf-8", newline="\n")
 
+    def rec(h: Path, fn) -> None:
+        p = h / sk.FOLDER / sk.RECORD
+        r = json.loads(p.read_text(encoding="utf-8"))
+        fn(r)
+        p.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
+
     block = sk.BEGIN + " (x) -->\n" + sk.IMPORT_LINE + "\n" + sk.END + "\n"
     rows = [
+        mutant("record-not-json", "record-unreadable", lambda h: (h / sk.FOLDER / sk.RECORD).write_text("{", encoding="utf-8")),
+        mutant("record-key-gone", "record-key", lambda h: rec(h, lambda r: r.pop("conflicts"))),
+        mutant("record-old-version", "record-version", lambda h: rec(h, lambda r: r.__setitem__("version", "0.0.0"))),
+        mutant("record-mode-unknown", "record-mode", lambda h: rec(h, lambda r: r.__setitem__("mode", "copy"))),
+        mutant("answer-gone", "answer-missing", lambda h: rec(h, lambda r: r["answers"].pop("git"))),
+        mutant("zone-heading-twice", "owner-zone", lambda h: (h / "CLAUDE.md").open("a", encoding="utf-8", newline="\n")
+               .write("\n" + sk.ZONE_HEADING + "\n")),
+        mutant("old-bytes-not-supplied", "prefix-unchecked", lambda h: None, no_prev=True),
+        mutant("inline-text-differs", "managed-block", lambda h: sub(h, sk.END, "- an extra rule\n" + sk.END), inline=True),
+        mutant("import-line-changed", "managed-block", lambda h: sub(h, sk.IMPORT_LINE, "@bache-seed/other.md")),
+        mutant("manifest-gone", "not-installed", lambda h: (h / sk.FOLDER / sk.MANIFEST).unlink()),
+        mutant("instruction-file-gone", "instruction-file-missing", lambda h: (h / sk.INSTRUCTION).unlink()),
         mutant("slot-left", "slot-left", lambda h: sub(h, "I know my tools.", "{{explain_level}} I know my tools.")),
         mutant("two-blocks", "managed-block", lambda h: (h / "CLAUDE.md").open("a", encoding="utf-8", newline="\n").write(block)),
         mutant("seed-file-edited", "seed-file-changed",
@@ -315,9 +365,17 @@ def k8(scratch: Path) -> None:
     sk.reference_install(sk.SEED, e, date="2000-01-01")
     undo_as_written(e)
     good["empty-home"] = sk.check_undo(e, {}, None)
+    i = scratch / "u-inline"                               # inline mode: core.md's text sits inside the block
+    sk.reference_install(sk.SEED, i, mode="inline", date="2000-01-01")
+    undo_as_written(i)
+    good["inline"] = sk.check_undo(i, {}, None)
 
-    def mutant(name: str, want: str, fn) -> tuple[str, bool, list[str]]:
-        h, snap, prev = home_with_rules("um-" + name)
+    def mutant(name: str, want: str, fn, inline: bool = False) -> tuple[str, bool, list[str]]:
+        if inline:
+            h, snap, prev = scratch / ("um-" + name), {}, None
+            sk.reference_install(sk.SEED, h, mode="inline", date="2000-01-01")
+        else:
+            h, snap, prev = home_with_rules("um-" + name)
         undo_as_written(h)
         fn(h)
         got = codes(sk.check_undo(h, snap, prev))
@@ -337,6 +395,11 @@ def k8(scratch: Path) -> None:
         mutant("stray-file-left", "wrote-outside", lambda h: (h / "install-notes.txt").write_text("x", encoding="utf-8")),
         mutant("other-text-left", "undo-extra", lambda h: (h / sk.INSTRUCTION).open("a", encoding="utf-8", newline="\n")
                .write("\n## Something else\n")),
+        mutant("text-before-zone", "undo-extra", lambda h: text_sub(h, sk.ZONE_HEADING, "- a stray line\n\n" + sk.ZONE_HEADING)),
+        mutant("bare-import-line-left", "undo-block-left", lambda h: (h / sk.INSTRUCTION).open("a", encoding="utf-8", newline="\n")
+               .write(sk.IMPORT_LINE + "\n")),
+        mutant("inline-text-left", "undo-extra", lambda h: (h / sk.INSTRUCTION).open("a", encoding="utf-8", newline="\n")
+               .write((sk.SEED / "core.md").read_text(encoding="utf-8")), inline=True),
     ]
     missed = [(n, got) for n, hit, got in rows if not hit]
     report("K8", "undo as SETUP A8 writes it: home with rules (owner zone kept, and full removal), empty home",
