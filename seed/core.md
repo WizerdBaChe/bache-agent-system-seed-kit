@@ -94,8 +94,11 @@ this folder; nothing here depends on a tool, hook or file outside it.
 - A label you coin in a reply (an option, a checklist item) keeps one meaning for the whole
   conversation.
 
-## When these rules themselves should change
+## When changing any rule file, or these rules themselves
 
+- Rule files are any `CLAUDE.md`, the files in this folder, settings, and any rules folder.
+  Read `ops/00-maintenance-core.md` before the edit, also for a quick one-line change in an
+  ordinary conversation: this line, not the `ops/OPS.md` routing table, is what sends you there.
 - The files in this folder are never edited: a preference goes into the owner's own
-  `CLAUDE.md`, where it overrides this file. Changing or adding rule files: `ops/00-maintenance-core.md`.
-  First install and upgrades: `SETUP-AND-UPGRADE.md`. Growing past the seed: `GROW.md`.
+  `CLAUDE.md`, where it overrides this file. First install and upgrades:
+  `SETUP-AND-UPGRADE.md`. Growing past the seed: `GROW.md`.

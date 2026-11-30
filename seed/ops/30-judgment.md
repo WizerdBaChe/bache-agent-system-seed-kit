@@ -62,7 +62,7 @@ the rule. Fixed-format output is produced by a program, not typed out by a model
 | Deliverable | Minimum |
 |---|---|
 | Shell script | syntax check, a linter where one exists, one real dry run |
-| Script in a dynamic language | parses clean (warnings count) and one run on real data |
+| Script in a dynamic language | parses clean with warnings treated as errors, and one run on real data. Python: `python -W error::SyntaxWarning -m py_compile <file>`, because plain `py_compile` exits 0 on an invalid escape |
 | Rules document | search for contradictions, a fresh-context review, a read-back |
 | Unattended automation | all of the above, a before/after snapshot showing no side effect, one real run |
 | A worker's deliverable | spot-check one critical part, sign-off from a fresh context |
@@ -73,7 +73,8 @@ Green tests are a reason to spot-check, not a substitute for it.
 ## R6. Taste calls
 
 In order: look for an earlier ruling by the owner; otherwise produce two or three candidates,
-write down your own pick, and have a fresh context score them against stated criteria;
+write down your own pick first, before reading any other opinion of them (seeing another
+ranking first anchors you on it), and have a fresh context score them against stated criteria;
 otherwise hand it back as "a taste call, here are A and B". Returning a taste call is not a
 failure to do the job; guessing is.
 
@@ -83,7 +84,9 @@ Search before asserting when the fact is volatile or external and a wrong recall
 more than a minute. Do not search for what is cheaper to check locally. For the live state of
 another system, name what makes the statement true and ask that system: a record about an act
 is not the state the act produced, and silence in a log means unlogged, not unchanged. If the
-owning system cannot be asked, report "unknown".
+owning system cannot be asked, report "unknown". An empty search is not proof that something
+does not exist: "there is no X" names every place that was searched (which files, notes,
+records, conversations), so the reader can see what was not.
 
 ## R8. Two passes for a deep answer
 

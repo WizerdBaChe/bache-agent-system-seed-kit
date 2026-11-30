@@ -113,7 +113,10 @@ marker, both marker lines included (three lines in all, unless inline mode is us
   differs was edited by the owner: stop for that file, show the difference, and offer two
   ways: keep the owner's file (add it to `owner_modified`), or move the owner's change into
   the owner zone and replace the file. Never overwrite it unasked. "It is only a small edit"
-  is the usual excuse: the edit is the owner's rule.
+  is the usual excuse: the edit is the owner's rule. One exception: when the file differs from
+  the record only in line endings (CRLF instead of LF, which some editors and sync tools
+  convert to), it is not an owner edit: say so and copy the shipped file over it, so it is
+  byte-identical again (A4).
 - **C3. Replace only what changed,** shown first as in A6. A file the new version no longer
   ships is moved to `archive/<old version>/` inside the seed folder, not deleted.
 - **C4. The owner zone and everything outside the seed folder stay untouched.** A new

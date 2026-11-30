@@ -1,10 +1,10 @@
 {
   "kit": "bache-agent-system-seed-kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "files": {
     "core.md": {
-      "sha256": "1453d0a2f33df660d32508a2131feea95fb9eb6c9c634b21d32e10b442fba624",
-      "bytes": 6049
+      "sha256": "61055602c842e22e00dacc47fc253c5e5788a6ad0ddc65b482af7ca7ae7f0fd4",
+      "bytes": 6282
     },
     "GROW.md": {
       "sha256": "b3c0f9ece84b755f72d23467f9e443a9d09dee40ac93ee4ac22da5c23e2d72ca",
@@ -23,12 +23,12 @@
       "bytes": 4303
     },
     "ops/30-judgment.md": {
-      "sha256": "306d7afdc1635ec5902362be8cd1c2713a1e2db40fac2fc2be00fb7c348145b6",
-      "bytes": 5931
+      "sha256": "08a2294758336233651f661a766ed84815db6b7ed0f37c661020726d99872faa",
+      "bytes": 6358
     },
     "ops/OPS.md": {
-      "sha256": "5ca1c4148554173f72efc5336f9281a3aab54c97d8b2cf7d60bda195ef0b6507",
-      "bytes": 2495
+      "sha256": "9587a1ab7b0aaa42e8eb03275b0ca27de3c74f39dae3b76d46576d96a4987c71",
+      "bytes": 2645
     },
     "owner-zone.template.md": {
       "sha256": "ef2bda0b2f920d718ac7c92a6aadedf2da183e8755bb50ec2ce85e5afe315a7c",
@@ -47,8 +47,8 @@
       "bytes": 4869
     },
     "SETUP-AND-UPGRADE.md": {
-      "sha256": "a4dafe5da3bdd92017b0c0f06efeddd25c246156e574a7a7d418854563a7fe9e",
-      "bytes": 10407
+      "sha256": "9207fd4678c9cab3a80bedeb66c71cfaa2c4733a55c8ba3ff4bedbbdba6af9d0",
+      "bytes": 10658
     }
   }
 }

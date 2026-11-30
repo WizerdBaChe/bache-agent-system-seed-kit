@@ -3,5 +3,7 @@
 # reference-impl/ is a byte copy of the origin (spec §9: byte-identical except declared edits);
 # a few origin files are CRLF, so git must not convert anything there.
 reference-impl/** -text
+# seed/ files are hashed by seed/SEED-MANIFEST.json: their bytes (LF) must reach every clone unchanged.
+seed/** -text
 *.png binary
 *.zip binary

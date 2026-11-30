@@ -15,7 +15,8 @@ agent reads it. `../GROW.md` says when a rule has earned a mechanical guard.
 1. **The coordinator does no fieldwork.** Wide scans, large reads and batch edits go to a
    delegated agent when one is available; the coordinating context receives conclusions with
    `file:line` references. With no delegation mechanism, split the same duties into two passes
-   and say so. Detail: `20-dispatch.md`.
+   and say so. Exceptions (the coordinator does it itself): one file under about 50 lines, an
+   urgent fix, or a piece that already failed twice with a worker. Detail: `20-dispatch.md` §1.
 2. **Acceptance before method.** Write how the result will be checked, in a form a command or
    a direct look can settle, before choosing how to do it. If no check can be written, the
    piece is too vague: split it again. Detail: `10-command-loop.md` step 4.
