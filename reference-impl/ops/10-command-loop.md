@@ -270,6 +270,17 @@ ticket, explain the reorder when reporting.
    session moved is put back (merged, or the work moved to a worktree); one
    found off it and not this session's is named in the reply and the digest's
    `open:` (`ops/references/shared-tree-git.md` §1, user ruling 2026-11-18).
+   **The same repositories hold no untracked, unignored entry this session
+   produced** (`git -C <repo> status --porcelain --untracked-files=normal`,
+   `??` rows): each is committed by path or covered by a `# class:`-keyed
+   `.gitignore` block; one that is not this session's is named as such in the
+   reply. "Only Write/Edit paths count" is the excuse: runner- and script-written
+   records are the files this misses (motion-video-lab r31/r38, oneshot-lab r2b,
+   2026-11-30). The backstop is `hooks/project_untracked_notice.py` (Stop, never
+   blocks; ~/.claude excluded, the hook above owns it; it also reads the repo the
+   session started in and cannot attribute entries, so a listed one may be a
+   peer's, and a `cd` in one call with `git` in a later one is not seen). User ruling 2026-11-30,
+   option A of `outputs/closeout-untracked-outputs-20261130/`.
 5. **Close-out chain on 「收掉」/「收工」** (user ruling 2026-09-21; global
    CLAUDE.md keeps the trigger and the push authorization, this is the body —
    moved here 2026-10-12): 收掉 = drive the WHOLE chain to done without
