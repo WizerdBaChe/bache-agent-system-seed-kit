@@ -1,8 +1,8 @@
-Fresh-clone run of the controls under an empty home, 2026-11-30 (Windows 11, git 2.55.0)
+Fresh-clone run of the controls under an empty home, 2026-11-30 (Windows 11, git 2.55.0), for v1.0.1
 
 What was done:
-  git clone --branch main --single-branch <this repo> <scratch>/clone
-                                                    clone HEAD 0ce93fa8a757c58e006793c5bd54495777db5161
+  git clone --branch <release branch> --single-branch <this repo> <scratch>/clone
+                                                    clone HEAD 863c0693a79cbeb92259510c65eb24c2f6e74d00
   HOME, USERPROFILE -> <scratch>/home (a new empty folder); CLAUDE_CONFIG_DIR -> <scratch>/home/.claude (absent)
   <python by absolute path> -X utf8 verify/run_controls.py <scratch>/work        (run from the clone)
 
@@ -12,16 +12,18 @@ What "empty home" covers: the controls ran without any config home, instruction 
 the author's machine reachable through the home variables, and from a clone that holds only committed
 files. The home folder held 0 entries before the run and 0 after it: the controls wrote nothing there.
 What it does not cover: another operating system, another Python version, a machine without git
-(the clone itself needed git; the controls do not).
+(the clone itself needed git; the controls do not). The controls have no optional dependency to block:
+they use the Python standard library only.
 
 Output (exit 0):
 
-python 3.12.7 on win32; seed version 1.0.0
-K1 every cited file is a seed file: good=0 dangling | planted=2 dangling (2 planted) -> ok
-K2 no machine path, no cite of tooling: good=0 hits | planted=3 hits (3 planted lines) -> ok
-K3 a beginner can answer every question (default, marked recommendation, two languages, small batch): good=0 failures; 3 asked of max 3 | planted=8 of 8 planted defects caught -> ok
-K4 size budgets: good=0 over (core.md 6049 B / 101 lines; largest ops file 5931 B (ops/30-judgment.md); seed total 51317 B in 12 files) | planted=1 over (core.md 14243 B / 102 lines) -> ok
-K5 manifest equals the files; version is the change log's top entry: good=0 mismatches, version 1.0.0 | planted=12 of 12 one-byte changes named by file -> ok
+python 3.12.7 on win32; seed version 1.0.1
+K1 every cited file is a seed file (backticked name, Markdown link, #anchor): good=0 dangling | planted=5 dangling (5 planted) -> ok
+K2 no machine path, no cite of tooling: good=0 hits | planted=9 hits (9 planted lines) -> ok
+K3 a beginner can answer every question (default, marked recommendation, two languages, small batch): good=0 failures; 3 asked of max 3 | planted=14 of 14 planted defects caught -> ok
+K4 size budgets (core bytes, core lines, each ops file, seed total): good=0 over (core.md 6282 B / 104 lines; largest ops file 6358 B (ops/30-judgment.md); seed total 52435 B in 12 files) | planted=4 of 4 limits caught alone by their own code -> ok
+K5 manifest equals the files; version is the change log's top entry: good=0 mismatches, version 1.0.1 | planted=12 of 12 one-byte changes named by file; change log at 9.9.9 -> ['manifest-version'] -> ok
 K6 install check: empty home, home with existing rules (owner's language line kept), inline mode: good=0+0+0 failures, owner's line kept=True, inline opening line is the seed's sentence=True | planted=11 of 11 planted defects caught by their own code -> ok
 K7 a linked folder inside the seed is refused by name, never walked into: good=shipped seed walks clean=True | planted=refused=True, link named=True, outside file listed by the lenient walk=False -> ok
-controls: 7 of 7 ok, 0 undetermined, 0 failed
+K8 undo as SETUP A8 writes it: home with rules (owner zone kept, and full removal), empty home: good=keep-zone 0 failures + full 0 failures + empty-home 0 failures | planted=6 of 6 planted defects caught by their own code -> ok
+controls: 8 of 8 ok, 0 undetermined, 0 failed
