@@ -2,7 +2,7 @@
 # One origin-relative path per line, then a tab, then a reason class. Paths only, no content. Written 2026-11-30 for v1.0.0 from the
 # maintainer's path census against the origin tree (origin commit 2c1acbe), completed by a raw-text sweep (see the last lines).
 # reference-impl/ holds seven origin files (byte copies apart from the declared edits in docs/BUILD-SPEC.md section 9); they cite
-# the 100 origin paths below. None of them is needed to read the kit, to install the seed or to run the controls.
+# origin paths listed below (113 at v1.0.2; a listed path the origin no longer cites stays, it is harmless). None of them is needed to read the kit, to install the seed or to run the controls.
 # Reason classes:
 #   origin-rule-file   a rule file of the author's system that a shipped origin file points at (ops/ siblings, rules/)
 #   origin-reference   a reference or design record of the author's system, read on demand there
@@ -122,6 +122,19 @@ tools/system-hmi/	origin-folder
 outputs/README.md	origin-reference
 hooks/project_untracked_notice.py	origin-hook
 outputs/closeout-untracked-outputs-20261130/	origin-folder
+ops/worker.md	origin-rule-file
+rules/external-project-intake.md	origin-rule-file
+ops/references/uat.md	origin-reference
+ops/references/settle-report-lists.md	origin-reference
+ops/references/judgment-worked-cases.md	origin-reference
+tools/shell-audit/bs_probe.py	origin-tool
+tools/land/land.py	origin-tool
+tools/compact-loss-audit/audit_due.py	origin-tool
+ops/lessons/L-137.md	origin-data
+tools/session-board/tickets.json	origin-data
+archive/2026-12-01-session-board-register/	origin-folder
+tools/handoff-lint/ruled_after.py	origin-tool
+outputs/node-principle-20261203/	origin-folder
 
 # How the list is checked. The maintainer's path census runs at every release; it reads paths written in backticks, links or
 # quotes without arguments, and for those every cited path resolves in the repo, is listed here, or exists nowhere at the origin.
@@ -131,3 +144,7 @@ outputs/closeout-untracked-outputs-20261130/	origin-folder
 # v1.0.1 (origin commit 747c38a): the census now runs that raw-text sweep at every release. It found 94 cited paths that exist at
 # the origin (82 files, 12 folders) and named 3 neither shipped nor listed: outputs/README.md (missed by the v1.0.0 sweep) and two
 # paths of the 11 lines the origin added to ops/10-command-loop.md. Those are the last 3 lines above; the list now holds 100.
+# v1.0.2 (origin commit 15c114a): the census found 100 cited paths that exist at the origin (87 files, 13 folders); 13 were neither
+# shipped nor listed (9 by the strict pass, 3 only by the raw-text sweep, 1 by hand) and were added, the last 13 lines of the list above; the list now holds 113.
+# The outputs/README.md row from v1.0.1 is still listed. The strict pass does not index the origin's rules/ folder, so it reports a
+# cited rules/ file as "exists nowhere"; the one such file found here (an intake rule) was listed by hand.
