@@ -4,8 +4,12 @@ Each step: what to do → why → one constructed positive example (✅) and one
 negative example (❌). Examples are illustrative, not incident reports.
 Numeric thresholds are defaults — adjust per project, but never silently.
 
-## Step 0 — Restate the order [relaxable at L1/L2 — delivered by the boundary contract]
+**How the steps bind** (`05-authority.md` §1): a step marked `[invariant]`
+binds every model. Steps 0, 2, 4 and 7 are a dispatcher's usual order of work
+and bind nobody who orders it differently and reaches the same end. Steps 8
+(close-out) and 8a (publish) are the chains the user's words start: they bind.
 
+## Step 0 — Restate the order
 Before touching anything, fill four boxes (out loud if the task is complex):
 
 1. **One-sentence end state** — what the requester wants to exist afterward,
@@ -25,9 +29,7 @@ nobody can act on.
 ## Step 1 — Check the ledger before acting [invariant]
 
 Three quick checks: (a) task tracker — already started, maybe half-done?
-(b) the lessons ledger — `python tools/closeout-intake/intake.py match --text
-"<task words>" [--project <name>]` returns ≤3 cards by tag overlap (grep
-`ops/lessons.md` is the fallback) — and past notes — already hit and solved?
+(b) past notes of this project (phase log, journal, digest) — already hit and solved?
 (c) skill/tool catalogue — a tool for exactly this already exists?
 
 **Why**: the dominant waste in long-running agent environments is reinvention.
@@ -35,8 +37,7 @@ Three quick checks: (a) task tracker — already started, maybe half-done?
 ✅ Grep the tracker, find yesterday's half-finished migration ticket, resume it.
 ❌ Rebuild a report generator that already exists; two mechanisms now disagree.
 
-## Step 2 — Route it: three gates, in this order [relaxable at L1/L2 — delivered by the boundary contract]
-
+## Step 2 — Route it: three gates, in this order
 1. **Decision gate**: irreversible action, value fork, or conflict with a prior
    commitment? → ask the requester first (`30-judgment.md` R3).
 2. **Delegation gate**: over the size threshold (`20-dispatch.md` §1)? →
@@ -69,16 +70,15 @@ doesn't exist after an interruption.
 ✅ Session dies mid-batch; the next one resumes from the ticket's partial results.
 ❌ "I'll remember where I was" — the half-done state lives in a lost conversation.
 
-## Step 4 — Decompose; acceptance criteria BEFORE method [relaxable at L1/L2 — delivered by the boundary contract]
-
+## Step 4 — Decompose; acceptance criteria BEFORE method
 1. Break the end state into independently verifiable chunks; mark parallelism.
 2. For each chunk, write machine-checkable acceptance FIRST (a command + its
    expected output). Can't write one → the chunk is too vague, re-split.
 3. Map dependencies; anything independent dispatches in parallel immediately.
 
 **Why**: writing acceptance first forces the ambiguity out; serializing
-independent work is pure waste. At L1/L2 the boundary contract (`05-authority.md`
-§4) carries this step's substance.
+independent work is pure waste. Where a boundary contract exists
+(`05-authority.md` §4) it carries this step's substance.
 
 ✅ "Chunk done when `grep -c BROKEN report.md` returns 0 and the file lists ≥1
 verdict per input file." ❌ "Done when the audit looks thorough" — unverifiable.
@@ -95,6 +95,13 @@ tends to fabricate instead of reporting the gap.
 
 ✅ Copy the interface spec into the worker's scratch dir, list it under "read
 first". ❌ "Follow the conventions in our internal docs" — the sandbox can't see them.
+
+**A system-state repair batch of any kind is ordered by level** (e.g. HMI
+warnings, drift, registry or config repair, cleanup rounds): the main loop fixes
+the core items first; the small leftovers then go to one cheaper-tier gated
+dispatch (tier: `20-dispatch.md` §4; criterion 0e7186ba-6-1). Excuse: "all small, one pass" — the core fix
+changes what the leftovers are (user 2026-12-01, feedback sheet E3:
+「核心問題先處理再派便宜模型收小問題」, 「修復各類系統狀態」).
 
 ## Step 6 — Three-gate intake (applies to your OWN output too) [invariant]
 
@@ -128,8 +135,7 @@ that exact test input → reject despite the green suite.
 ❌ "The worker says all checks passed, and it even pasted the output" → pasted
 output is claims, not evidence, until spot-checked.
 
-## Step 7 — Zoom out after every deliverable [relaxable at L1/L2 — delivered by the boundary contract]
-
+## Step 7 — Zoom out after every deliverable
 Ask three questions: (a) does this make another part of the plan redundant or
 wrong? (b) did it surface something more urgent than the planned next item?
 (c) is the ticket backfilled, and what is the next ticket?
@@ -150,8 +156,8 @@ ticket, explain the reorder when reporting.
    → name the shared cases and the parity check that bind it to the first, or
    call it a defect left open (design guide AP-74). "It mirrors the original
    faithfully" is not an answer: a hand copy drifts on the next edit to either side.
-2. **Feed the loop**: route the lesson per `40-maintenance.md` §2 (check for an
-   existing entry first — `intake.py match`). A global-level pitfall is ONE
+2. **Feed the loop**: route the lesson per `40-maintenance.md` §2
+   (`intake.py add` refuses a draft that restates an existing card and names the card to append to). A global-level pitfall is ONE
    command: write a draft (format: `tools/closeout-intake/README.md`) then
    `python tools/closeout-intake/intake.py add --from <draft>` (a draft whose
    carrier is already in force is born folded and the output prints `born folded`); a recurrence is
@@ -187,6 +193,21 @@ ticket, explain the reorder when reporting.
    rescheduled with notice? Before ending the turn, check for any ticket still
    marked active and owned by you (including one interrupted by an incoming
    message — answer the interruption, then continue the in-flight task).
+   **A user ruling given after this session last edited one of its handoffs
+   is answered before close-out:** `python -X utf8
+   tools/handoff-lint/ruled_after.py` lists, per non-terminal handoff the
+   session edited, the ledgered user rulings said after its last edit; answer
+   each WARN row as folded into the handoff or as not bearing on it (the tool
+   cannot tell which, and a ruling not in the ledger is never listed; scope
+   and evidence: its docstring). "The builder will
+   hear it" is the usual excuse: the builder reads only the handoff.
+   **A handoff this session read and then committed against is answered too:**
+   `python -X utf8 tools/handoff-lint/ruled_after.py --touched`; answer each
+   WARN by moving the handoff to `done` (`pending.py apply <file> --verb done`)
+   with a `status_note` naming the commits, or one line why not (a commit in
+   its repo is a hint, not proof).
+   A branch landed by `tools/land/land.py` with `--done` needs no hand trailer:
+   it was bound at `start --for`, and land writes the trailers and settles it.
    A proposal this session built is closed by its commit, not by memory: the
    build commit carries `Proposal: <absolute path>` (+ `Proposal-done: yes`,
    `60-record-templates.md` §6), then, after the merge, `python -X utf8
@@ -198,15 +219,10 @@ ticket, explain the reorder when reporting.
    `suggested` (a ruled proposal whose `from:` chain says the work ended, with
    no trailer: a `spent` row on the round's confirm list, below, when the
    evidence carries it, else named in the report) and `chain_open` (part
-   of the chain still open). Three more are WARN-only and write nothing:
-   `handoff_left_open` (a settled proposal's handoff that was not moved to
-   `done`, with the reason: set it by hand or leave it), `stale_open` (a status
-   word outside its class vocabulary, a handoff still open after its proposal
-   ended, a non-terminal handoff idle for more than 14 days, a draft design
-   beside proposals that have all ended) and `undetermined` (what the run
-   could not read; a non-zero count is never a clean result). `pending.py
-   index` also prints the round-state counts of `outputs/`; its reminder
-   counts the `ruled` proposals with no linked build. A missed or wrong trailer
+   of the chain still open). The WARN-only lists (`handoff_left_open`,
+   `stale_open`, `undetermined`) write nothing and are read too; a non-zero
+   `undetermined` is never clean: `ops/references/settle-report-lists.md`.
+   A missed or wrong trailer
    is fixed on a follow-up commit, never by rewriting history. A Home the
    `/pending` pane wrote is never committed by the pane (user ruling Q-1,
    2026-10-25): every row `pending.py --json` marks `uncommitted` with a
@@ -303,6 +319,7 @@ ticket, explain the reorder when reporting.
    does, a day later, after every session in between has read the stale summary
    (user ruling 2026-11-10, quote 「提案同意 加入收工鏈」, option A of
    `outputs/hmi-reading-anomalies-20261110/提案單_HMI待重跑讀值收斂_20261110.md`)
+   → `tools/compact-loss-audit/audit_due.py` (do what it prints)
    → the confirm lists (item 3: every unconfirmed list with its command, or
    `confirm list: none`, in the report) → checkpoint/digest (item 4) + feedback
    rows → remove this session's whole scratch folder (`<TEMP>\claude\<slug>\

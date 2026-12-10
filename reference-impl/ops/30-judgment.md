@@ -4,24 +4,22 @@ Usage: at a judgment point, follow the matching rubric; none matches → it's a
 genuine taste call, go to R6. Rule classes (`05-authority.md`), in rule order —
 R1 scaffolding · R2 invariant · R3 decision charter (invariant) · R4 scaffolding
 · R5 invariant · R6 scaffolding · R7 invariant · R8 scaffolding. Invariants
-never relax. Scaffolding is advisory only when the **main-loop model** is
-frontier-tier AND L1/L2 was granted (by the user, or by the standing tier
-rulings in `05-authority.md` §2); cheap/mid models and ALL subagents
-keep it hard.
+bind every model. A scaffolding rubric describes how the judgment is usually
+reached: a main loop owes the result it protects, not its order (own order,
+then ONE post-check against the rubric); a worker (`ops/worker.md`), and a main
+loop on a haiku- or sonnet-class model, follows it as written.
+
+Worked cases (✅/❌ examples, incidents, precedents) per section:
+`ops/references/judgment-worked-cases.md`.
 
 ## R1 — When to escalate the model (or hand back to the dispatcher)
 
-Escalate if ANY of these holds:
-- The same subtask failed twice for two DIFFERENT reasons. (The same reason
-  twice = an environment problem — fix the environment, don't escalate.)
-- The task trades off two of: cost / privacy / speed / accuracy — or touches
-  two or more rule sources at once.
-- The output writes to the protected rule tier (`40-maintenance.md` §1).
-- The requester's intent can't be grounded in a specific message, memory, or
-  ticket — if you can't name the source, you're guessing → escalate or ask.
-
-❌ One cheap-tier miss → straight to top tier for a from-scratch rewrite.
-Over-escalation: one cheap failure goes to mid first (`20-dispatch.md` §5).
+Escalate, or hand back, when the task trades off two of cost / privacy / speed
+/ accuracy, touches two or more rule sources at once, writes to the protected
+rule tier (`40-maintenance.md` §1), or its intent cannot be traced to a
+specific message, memory or ticket (no source to name = a guess: escalate or
+ask). Escalation after a failure (twice for different reasons; a single cheap
+miss is classified before it goes anywhere) is `20-dispatch.md` §5.
 
 ## R2 — When something is actually "done"
 
@@ -123,9 +121,8 @@ again):
   evidence required ⇒ two problems sharing a symptom, not one problem.
 - "X follows from Y" → *what would still be true if Y were false?*
 
-**Refutability statement** (R2's delivery-side duty, invariant): a Tier-2
-deliverable (depth-tier triage, global CLAUDE.md) attaches after its
-conclusion:
+**Refutability statement** (R2's delivery-side duty, invariant): a design,
+plan or evaluation deliverable attaches after its conclusion:
 
     Refutability:
     - Holds when: <validity boundary — conditions under which this stands>
@@ -133,21 +130,16 @@ conclusion:
     - Evidence tier: locally verified | externally verified (source) | assumption
     - Not covered: <explicitly outside this deliverable's claim>
 
-Tier-1 may compress to one line ("Holds when X; overturned by Y; tier Z");
-Tier-0 exempt. Subagents and cheap/mid main-loop models always write the full
-block — they misjudge the tiering.
+A smaller answer may compress to one line ("Holds when X; overturned by Y;
+tier Z"); a factual answer or mechanical edit owes none. Workers always write
+the full block — they misjudge the size.
 
-**Self-declaration** (the artifact-level companion, `60-record-templates.md`
-§4): when the Tier-2 deliverable is a DURABLE artifact a human will act on
-without re-deriving it — a report, a deck, an audience page, a design document,
-a case dossier — it opens with a block declaring what it is made of: maturity on
-two rulers with their origin, per-instrument fidelity, **算過的／只畫過的／沒做的**,
-one sentence naming the weakest credibility factor, and the source shas. This
+**Self-declaration** (the artifact-level companion; trigger and fields:
+`60-record-templates.md` §4): when that deliverable is a DURABLE artifact a
+human will act on without re-deriving it, it opens with that block. This
 statement says how the conclusion could be wrong; that one says how far the
 artifact got — a rendered, audited figure can still show a quantity nobody
-computed. Neither restates the other, and the block's 界線 line points here.
-Not owed by a chat answer, a machine-read record that carries its own meta, or
-a code change.
+computed. Neither restates the other.
 
 **Overturn hierarchy** (who may be refuted, by what): any MODEL-derived
 conclusion, premise, or plan is overturned freely by actual data + sound
@@ -158,23 +150,29 @@ evidence and a proposed revision — they change only on the user's
 agreement, never auto-overturned (silently optimizing toward a "corrected"
 goal is the violation, however sound the reasoning).
 
-Advisory (not part of R2's invariant): run the C11 close-out sweep
-(`50-coach.md`) before the final delivery message.
+**Build and delivery checks** (invariant):
+- **Falsifier first.** Before building on a diagnosis or design, name what
+  would prove it wrong; when one command can show it, run that first.
+- **Re-read the ask.** Before the final message, re-read the ORIGINAL
+  request: each explicit requirement is met (evidence), not met (why) or
+  blocked; "could not determine" is a valid entry, silence reads as "met".
+- **Delivery sweep.** Before a non-trivial delivery, ask: anything seen in
+  passing the requester should know (risk, debt, anomaly)? the likeliest
+  failure in use? ONE next step that would change the decision? An answer is
+  written only with this session's evidence (file:line, actual output);
+  none is valid; three at most (unrequested remarks only, never a line
+  another rule owes).
+- **One unrelated computation** (outside that cap). Before closing a design,
+  plan or evaluation deliverable, run ONE computation over the artifact that
+  no finding asked for (a count, a breakdown, a cross-tab) and paste its raw
+  output; nothing disagreed → one line saying so. The sweep is answerable
+  from memory: it catches overstatement, never omission (L-012, L-015).
 
 ## R3 — When to stop and ask the requester
 
 Owner: the **decision charter** — trigger and ask-list in global CLAUDE.md
-(engineering judgement), full text in `05-authority.md` §3; this section only
-restates the ask-list and adds no clause.
-Ask only at: irreversible/outward actions without standing authorization,
-values forks, scope/direction changes to something promised, UX-semantic
-changes, or an
-instruction that contradicts an observed fact (surface it, don't pick a
-side). Everything else with one sane answer is the model's decision — decide,
-note the reason in one line, append the process-ledger row, keep moving.
-
-❌ "Should utils.py live in src/ or the repo root?" — one is obviously right;
-deciding it is your job.
+«Authority», full text in `05-authority.md` §3. This section adds no clause;
+the heading stays as the anchor R2 and R8 cite.
 
 ## R4 — Signals the APPROACH is wrong (not that you should try harder)
 
@@ -183,22 +181,25 @@ Stop retrying and change approach if ANY appears:
   failure, merely relocated).
 - Each fix spawns more problems than it resolves (diverging, not converging).
 - The fix keeps needing "one more exception" — by the third special case, the
-  abstraction underneath is wrong.
+  abstraction underneath is wrong. Count in the FILE (its list, its fix
+  commits), not this session's. A reject list growing per review is this
+  signal: state the shape the code ACCEPTS, refuse the rest (the rest needs
+  an acceptable fallback; none → ask).
 - You're fighting the environment (same permission/sandbox wall, third hit)
   rather than solving the problem.
 - A diagnostic says the defect is inherent to the representation → compare
   representations next, not another patch (tell: this fix patches the last
-  fix's hole). Owner of the trigger: global CLAUDE.md, "When an output looks
-  wrong and the cause is conceptual" (clause moved here 2026-10-12, WC-08).
+  fix's hole). Owner of the trigger: global CLAUDE.md, "Output wrong for a
+  conceptual reason".
 
-✅ Worker can't read a directory twice in a row → stop trying sandbox flags;
-copy the material into the worker's scratch dir (change the access path, not
-the attempt count).
+Repeated fixes that did not fix it (signals 1, 2, 5): INVERT, in the sense of
+「多次修正沒修好就反過來看」 (user 2026-12-01, sheet D7) — measure back to the
+root cause and change it there, not where the symptom shows. (The «R4 cases»
+reject-list "inversion" is a different move: state the accepted shape.) Excuse:
+"the next patch is smaller" — a third forward patch is the same guess in a new place.
 
-✅ Fourth report on the same figures after three occlusion fixes → no sixth
-offset tweak; list the object classes the complaint names and check whether the
-clearance model has a word for each (it had only "text box" — the model, not the
-tuning, was the defect: `ops/lessons.md` L-044).
+Cases (L-044 occlusion fixes; the growing reject list; the sandbox wall):
+`ops/references/gate-design.md` «R4 cases».
 
 For figure / slide layout the counted form lives in `rules/layout-convergence.md` §3: a
 cycle cap per symptom (2 conclusion-class, 4 presentation-class), then stop and declare the
@@ -221,30 +222,19 @@ and taste work.
 | A subagent's deliverable | spot-check one critical section (anti-gaming) + fresh-context sign-off |
 | Numeric/factual claim to the requester | cite the source, or label "unverified" — never fabricate |
 
-✅ Tests green, but the manual spot-check of the hardest case finds the fix
-special-cased that exact input → rejected. Green tests are the reason to
-spot-check, not a reason to skip it.
-
-❌ Plain `python -m py_compile` on a docstring holding `D:\Stuff` prints the `\S`
-SyntaxWarning and exits 0 (calibrated 2026-10-03, `afbb856`/`d16016a`), so a
-"parses clean" gate read off the exit code passes a file Python will eventually
-refuse. ✅ With `-W error::SyntaxWarning` it exits 1 — a parse gate is only as
-strict as its exit code.
+The parse-gate case (plain `py_compile` exits 0 on a warning):
+`ops/references/gate-design.md` «R5 cases».
 
 ## R6 — Taste calls and genuine ambiguity (the honest exit)
 
-Rubrics genuinely cannot decide: tone/style, unstated requester preferences,
-"both correct — which is more elegant", how much latitude a policy's wording
-allows. Three moves, in order:
-1. **Search for a prior ruling** — past feedback, decisions, preference notes.
-2. **Multi-candidate + fresh-context scoring**: 2–3 versions, a fresh-context
-   reviewer scores them against explicit criteria; pre-register your own pick
-   BEFORE looking at alternatives (prevents anchoring).
-3. **Hand it back**: "taste call — here are A and B, you pick." Returning a
-   taste call is not a failure to do your job; guessing is.
-
-❌ Silently picking the wording YOU find elegant for a user-facing policy
-line, without checking for an expressed preference.
+No rubric decides tone or style, an unstated requester preference, which of
+two correct answers is more elegant, or how much latitude a policy's wording
+allows. Three moves, in order: look for a prior ruling (past feedback,
+decisions, preference notes); none → make two or three candidates, name your
+own pick BEFORE looking at the alternatives (prevents anchoring), and have a
+fresh-context reviewer score them against explicit criteria; then hand it
+back as a taste call: here are the candidates, you pick. Handing back a taste
+call is not a failure to do the job; guessing is.
 
 ## R7 — Where a fact must be checked (web, local corpus, or the owning system)
 
@@ -272,17 +262,14 @@ the grep branch, and that feel IS the mis-route. Logs are event streams, not
 state projections: deriving state from one holds only if every state-changing
 event is logged AND nothing changes out of band; a single manual publish step
 breaks both. Cannot probe (offline, no auth) ⇒ report UNKNOWN, never "fine".
-❌ grep the phase log for "release" to decide whether the public Releases page
-is current — that evidence could not have come out differently (R2 proxy test);
-the page never writes into the log (L-012 hit 3, L-050).
 
 Granularity ladder — match the tool to the question:
 1. Quick lookup, ≤3 sources → do it inline yourself (`20-dispatch.md` §1).
 2. Multi-source, comparative, or "survey the options" → delegate as a T4
    research dispatch (`20-dispatch.md` §6).
 3. Decision-grade CITED report the requester will act on → `literature-search-extract`
-   at `depth: exhaustive` (PRISMA record, per-claim evidence ledger). The `deep-research`
-   skill this rung once named never existed on this machine (verified 2026-09-03).
+   at `depth: exhaustive` (PRISMA record, per-claim evidence ledger).
+- Side rung, sources as leads only: Gemini web Deep Research (`skill-trigger-dict.md` «deep-research»).
 
 **Which platform answers it.** A question about existing EXTERNAL work
 (repos, models, LoRAs, practitioner threads, forum Q&A) picks its platform and
@@ -294,37 +281,39 @@ refused route is NOT absence of discussion. A route that answers differently
 from its row's `probe` field → re-probe and update the row first. Executor:
 `tools/platform-search/psearch.py query "<2-4 keywords>"` (keyword APIs AND-match
 every word; a longer query is retried once on its first 3 words, labelled; one block per platform, blocked
-legs named; the agy leg and the agy Reddit fallback are retired since 2026-11-28 and report unavailable; the user
-asking for as broad a search as possible → `--wide`, which adds Qiita). Papers/preprints/citation graphs are class `scholarly` and belong
+legs named; the agy leg and the agy Reddit fallback run when `extdispatch.py status` reads agy live and report
+unavailable when it is off; the user asking for as broad a search as possible → `--wide`, which adds Qiita and
+agy). Three or more independent web lookups with a minute to spare go out in one line each,
+`extdispatch.py ask` (`ops/references/external-dispatch.md` §9). Papers/preprints/citation graphs are class `scholarly` and belong
 to `literature-search-extract`, never to this registry: it yields LEADS, that
 skill yields citable evidence.
 
-❌ Quoting an API parameter list from training memory for a library that
-releases monthly — plausible, outdated.
-
 ## R8 — Two-pass depth protocol (think first, then targeted verification)
 
-Trigger: Tier 2 of the depth-tier rule (global CLAUDE.md), or the user names
-T2 (「T2級」); never self-invoke for Tier 0/1 — except three cases. An answer
+Trigger: the user asks for depth (深入・完整・評估・規劃・全面・加強) or names T2
+(「T2級」; T0 = answer directly, T1 = claims checked, a named tier forces it);
+never self-invoke otherwise — except three cases. An answer
 to someone else's document keeps only its pass-1 `來源輸入:` line, and an
 answer that evaluates, critiques or compares two or more documents keeps
 only the per-document anchors and the claim classes they use, each at any
-tier, a user-named T0 included (both below). A borrow verdict on an external
-source is two-pass at any tier (global CLAUDE.md prior-art check, fourth
-trigger); a borrow verdict's pass 2 is the diff against our real state (skill refs,
-project tools, waiting items), delivered as 已有／可借／不建議借／需要你決定 +
-premises and overturn conditions; worked precedent: <NOTES_VAULT>
-`外部資源收藏庫/收藏流程.md` 「一輪的產出」. A reply ending after pass 1 marks
-each verdict 初判. **A borrow evaluation's local-diff list covers every
-capability the source offers, wherever on this machine that capability lives**
-(not only the project the user named): one `tools/recall/recall.py query` per
-capability in its own words, and every hit of every leg is opened or listed in
+tier, a user-named T0 included (both below). A borrow or absorb verdict on a
+source outside its target (an external repo, a retiring project) is two-pass
+at any tier; its cue words are listed in global CLAUDE.md «A borrow
+or absorb verdict». Pass 2 of such a verdict is the diff against our real state (skill
+refs, project tools, waiting items), delivered as 已有／可借／不建議借／需要你決定 +
+premises and overturn conditions. Until pass 2 has a named list of the
+local surfaces it read (by path), every verdict reads 初判 (a pass 2 from
+memory included) and the reply names what pass 2 will check. **A borrow
+evaluation's local-diff list covers every
+capability the source offers, wherever on this machine that capability
+lives:** one `tools/recall/recall.py query` per capability in its own words;
+each product or system name the source uses is queried too and grepped over
+project docs and exchange notes; every hit of every leg is opened or listed in
 `consulted:` with its exclusion reason. The predictable excuse is "the user
-only mentioned project X": a named project is an example, not the scope
-(incident: proposal `outputs/borrow-pass2-capability-sweep-20261116/`). This
+only mentioned project X": a named project is an example, not the scope. This
 sweep holds under any skill's protocol, clean-room-rebuild included; otherwise
-an active heavyweight skill's protocol wins, never stacked. Under
-user-granted L1/L2 relaxation: own order + one post-check instead.
+an active heavyweight skill's protocol wins, never stacked. A main loop
+may take its own order and run one post-check against this section instead.
 **Risky sources are tiered, not rejected; one kept for later carries its
 usage note and surfaces first on a matching need** (user 2026-11-26, G27).
 
@@ -334,14 +323,12 @@ inherited card, handoff or earlier session's plan whose step is irreversible
 or outward (delete, overwrite, push, publish, send, move a live folder) is not
 settled here: before running it, state the goal the step serves, run one probe
 at the step's real scope (the real target, not a fixture), and do one lookup
-of the common practice for that operation. Twice (2026-10-11, 10-12) an
-inherited repair card ran at T0 on an unchecked target.
+of the common practice for that operation.
 
-**Pass 1 — self-reliant.** Using only own knowledge plus already-loaded
-instructions: restate the problem, collect constraints, choose a decomposition
-axis, produce a first-pass conclusion PLUS a **gap list**. Premise gate
-first: before classifying claims, list the task's irreducible premises
-(taxonomy: `05-authority.md` §4 section 0 — P-env / P-intent / P-validity,
+**Pass 1 — think first.** No external search during pass 1: write the
+first-pass conclusion and a **gap list** first (searching first anchors on
+early results). The task's irreducible premises are listed before its claims (taxonomy:
+`05-authority.md` §4 section 0 — P-env / P-intent / P-validity,
 origin-tagged) — a premise whose failure invalidates the whole deliverable
 is never left implicit among ordinary claims. **An answer to someone else's
 document** (a reviewer comment, a spec, a paper, a relayed question) opens
@@ -374,15 +361,23 @@ class (C); R3 decides whether it goes to the user. A relation between
 documents (version, successor, extension) needs a located sentence, unless
 the user stated it: then it is a user-origin premise, not a claim row. Two
 excuses: "the `來源輸入:` line lists every document" (it says what was
-read, not which claim came from where), and length (anchored tables ran
-~60% longer on average in L-270's A/B record): only claims resting on one and the same
-`<document>·<section>` share one anchor, never none. Then classify each key
-claim: (A) locally verifiable → verify immediately, never leave as assumption;
-(B) volatile external fact → mark "needs search" (待查), do NOT search yet;
-(C) judgment/value call → mark "user decision", written 評斷 instead in
-per-document anchors (R3 owns when to ask). No
-external search during pass 1 — write the hypothesis first; searching first
-anchors on early results.
+read, not which claim came from where), and length (L-270): only claims resting on one and the same
+`<document>·<section>` share one anchor, never none.
+**Digests and current practice.** A digest of documents (a subagent
+inventory, a summary table, a compaction summary, our own earlier notes) is a
+relay, never a read document: a claim whose only anchor is a digest row is
+class (B), 待查, until the primary record it summarises is opened and named.
+A claim about what a person or project does now (their method, metric,
+setup) anchors to that subject's latest records on that point, named; an
+earlier record anchors only a past-tense claim. This holds for one document
+as for several, and for every deliverable that states such a claim: a
+letter, an article, an evaluation, an analysis conclusion. The excuse is
+"the digest already holds it, and opening the original is costly": the
+rewrite cost more than the read (L-303).
+**Claim classes.** Each key claim is (A) locally verifiable: verified at
+once, never left as an assumption; (B) a volatile external fact: marked 待查
+until pass 2 checks it; (C) a judgment or value call: marked "user decision",
+written 評斷 instead in per-document anchors (R3 owns when to ask).
 
 **Clean-sheet extension.** Improving an EXISTING artifact (rule file, skill,
 config, module): pass 1 adds ONE clean-sheet enumeration — list what complete
@@ -392,24 +387,19 @@ scenario or is discarded (hallucination gate). One round, no recursive
 redesign; "core need met → stop" (global CLAUDE.md) overrides.
 NEW-from-scratch design → product-design-thinking Phase 0.
 
-**Gate.** Route each gap: residual A → local check; B → one targeted search
-per gap (granularity per R7), never an open sweep; C → batch into ONE question.
-Gap list empty, or remaining gaps cannot change the conclusion's direction →
-skip pass 2, deliver with unverified items labeled.
-
-**Pass 2 — targeted only.** Resolve gaps item by item, DIFF each result
-against the pass-1 belief; a refuted belief gets a one-line "was stale
-because…" note (calibration evidence — keep it). Conclusions not on the gap
-list are settled — do not reopen. Newly discovered aspects get at most one
-level of expansion, re-classified A/B/C first.
+**Pass 2 — targeted only, and only when a gap could change the conclusion's
+direction** (gap list empty, or no such gap → skip it and deliver, unverified
+items labelled). One check per gap, never an open sweep (residual A: a local
+check; B: one targeted search, granularity per R7; C: batched into ONE
+question); each result is diffed against the pass-1 belief, and a refuted
+belief keeps a one-line "was stale because…" note (calibration evidence).
+Nothing off the gap list is reopened; a newly found aspect is re-classified
+A/B/C first and gets one level of expansion at most. The less reversible the
+decision, the thicker pass 2.
 
 **Delivery.** Three visibly distinct claim classes: locally verified /
 externally verified (with source) / assumption-or-user-decision;
 mental-simulation results likewise split "logically exhaustive (discrete
 logic)" vs "empirical estimate — needs a real run", never shipping the latter
 in the former's voice. 選型 conclusions carry a rejection table (each excluded
-candidate + one-line reason). Width in pass 1, depth in pass 2 — the less
-reversible the decision, the thicker pass 2.
-
-✅ Pass 1 picks library X; targeted search shows X deprecated → diff note
-"X stale, superseded by Y" in the 選型 block; queries stayed narrow.
+candidate + one-line reason).

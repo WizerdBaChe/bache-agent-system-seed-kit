@@ -41,7 +41,7 @@ when files disagree (`OPS.md` precedence). `enforced-by:` names the carrier;
    approval covers that occasion, never a standing grant. Unattended work may
    compute a reclaim plan and remind, never remove ("the class key says it is
    regenerable" is not consent: keys are partly model-assigned).
-   Standing exception (user 2026-11-26, CLAUDE.md File hygiene, sheet N1): a
+   Standing exception (user 2026-11-26, CLAUDE.md «Cleaning up», sheet N1): a
    regenerable output whose rebuild command is recorded beside it, or a cache or
    downloaded weights that no tracked file or config references, is deleted
    without a per-occasion approval; the close-out names that evidence. A class

@@ -18,9 +18,8 @@ Read it before the first dispatch of a session; update it when facts change
 (it lists its own refresh triggers). If it's missing or stale, re-establish
 the facts first — never dispatch on remembered model ids.
 
-**A NEW `agents/*.md` definition is not dispatchable when it is written** (the
-Agent roster is a snapshot refreshed on the harness's schedule, and the type check
-runs before any hook). After authoring one, spend one read-only PROBE dispatch;
+**A NEW `agents/*.md` definition is not dispatchable when it is written** (why:
+`references/harness-measurements.md` «Agent roster»). After authoring one, spend one read-only PROBE dispatch;
 while it returns `Agent type '<name>' not found`, run the work on an existing
 definition plus a `model:` override and journal that as an interim policy. The
 "New agent types are now available" notice is the all-clear. (`lessons.md` L-046.)
@@ -29,7 +28,8 @@ definition plus a `model:` override and journal that as an interim policy. The
 
 The dispatcher's job: read tickets, dispatch, receive conclusions, verify,
 backfill, talk to the requester. Every raw file the dispatcher reads itself
-permanently occupies main-context space.
+permanently occupies main-context space. This protects the main context; it
+is a default, not an exit duty.
 
 **Delegate when any of these holds** (defaults): touches >3 files or >200
 lines; repo-wide scan / broad grep / read-many-files-to-answer; web research
@@ -139,13 +139,13 @@ explicit per-instance user approval (enforced mechanically where
 supported, `environment.md`). **A cap that blocks a dispatch
 is asked about, never silently downgraded** to a lower tier (user 2026-11-26,
 criteria sheet G23). **A guard that did not answer is not an approval**: a
-command hook that times out is a PASS to the engine (default
-`onFailure: "continue"`; since 2.1.295 `onFailure: "block"` turns
-timeout/crash/exit≠0,2 into a block — set on model_cap_guard +
-secret_file_guard only, `78511853`), so a dispatch with no `model` (or an
-over-cap one) runs on the parent's model — stop it (TaskStop), re-dispatch with
-`model` set, record the escape as a `feedback` row (`hook:model_cap_guard`).
-Never "left" (2026-10-02, session <id>: two of eight parallel dispatches).
+command hook that times out is a PASS to the engine unless it sets
+`onFailure: "block"` (only model_cap_guard and secret_file_guard do:
+`references/harness-measurements.md` «Hook failure semantics»). A dispatch
+with no `model` (or an over-cap one) that still gets past it (e.g. a
+malformed payload, a `scriptPath` workflow, or a resumed agent) runs on the parent's model — stop it (TaskStop),
+re-dispatch with `model` set, record the escape as a `feedback` row (`hook:model_cap_guard`).
+Never "left" (incident: `ops/lessons/L-137.md`).
 
 | Task shape / severity | Model tier | Effort |
 |---|---|---|
@@ -162,7 +162,7 @@ Never "left" (2026-10-02, session <id>: two of eight parallel dispatches).
 
 The table SUMMARISES the latest `tools/model-bench` round (cheapest arm passing
 every repetition, per row); it changes when that register does, never by hand
-(last: rounds 4–5, 2026-10-10, `round5-report.md`). Cheap effort floor is medium (user ruling 2026-10-08): no `low`;
+(round summarised: `references/harness-measurements.md` «Model-bench round»). Cheap effort floor is medium (user ruling 2026-10-08): no `low`;
 `high` only for code rows with an explicit verification regime; `xhigh` buys thinking, not passes. **A cheap dispatch carries no user instruction
 layer** — CLAUDE.md, rules and session injections are noise to mechanical
 work: route it to `cheap-worker` (roster below) or `Explore`; `general-purpose`
@@ -251,7 +251,7 @@ Detail: `rules/literature-access.md` "The instrument side".
   contract line or a mechanical post-processor and re-dispatch the SAME tier
   (measured: `references/harness-measurements.md` §Cheap-tier miss classes). (b) Wrong facts, miscounts, arithmetic drift over a
   large context: one tier up — same-tier retries reproduce the failure.
-- Same subtask fails twice → diagnose the reasons first (`30-judgment.md` R1):
+- Same subtask fails twice → diagnose the reasons first:
   the SAME reason twice = an environment problem → fix the environment, don't
   escalate; two DIFFERENT reasons = the task exceeds the tier → top tier or
   take over in the main session, carrying the COMPLETE failure trail (both
@@ -311,16 +311,16 @@ worked §2 ✅/❌ example, rules of thumb: `ops/references/dispatch-templates.m
   left unjudged is noticed once at the next user turn. Registry
   `DISPATCH_OUTCOME_RECORD`.
 
-## §7a Supervising a dispatched ticket (do the registration AT dispatch time)
+## §7a Supervising a dispatched ticket
 
-A dispatched session cannot be identified after the fact (only the OPENING
-user turn binds; measured 2026-08-21), so registration happens AT dispatch:
-`hooks/session_board_register.py` writes the board entry on `spawn_task` / `start_session` (the app's rename, 2026-10-14).
-**You still owe three things** — a distinctive opening sentence (it becomes
-`match`), the `deliverables` field (`[]` = decided none, `null` = nobody
-decided), and the real cwd when the ticket starts in a worktree. `UNBOUND`
-right after dispatch means the hook did not run: find the cause, never re-add
-by hand. Field detail, the board/`list_sessions` authority split and the
+A started session is found through the app's own session list
+(`mcp__ccd_session_mgmt__list_sessions` / `get_session`: id, title, running
+state); a ticket says its deliverables in the brief itself. The session board
+and its dispatch hook were retired 2026-12-01 (user ruling: the app's
+`start_session` result stopped carrying a `task_id` on 2026-10-18, so the hook
+registered nothing after that and no reader consumed the board; archive
+`archive/2026-12-01-session-board-register/`). `tools/session-board/tickets.json`
+is a frozen record of the 2026-09/10 tickets, never written again. The
 shared-tree rule lines: `ops/references/ticket-supervision.md`.
 
 **Never read completion from silence.** Quiet cannot be told from stuck,
