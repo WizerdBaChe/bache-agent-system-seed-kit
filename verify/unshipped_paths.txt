@@ -138,13 +138,13 @@ outputs/node-principle-20261203/	origin-folder
 
 # How the list is checked. The maintainer's path census runs at every release; it reads paths written in backticks, links or
 # quotes without arguments, and for those every cited path resolves in the repo, is listed here, or exists nowhere at the origin.
-# It does not see a path written with arguments after it or outside backticks. The last 25 lines above were found on 2026-11-30
+# It does not see a path written with arguments after it or outside backticks. 25 of the rows above (added for v1.0.0) were found on 2026-11-30
 # by a one-time raw-text sweep of reference-impl/ for every string that starts with a top-level folder of the origin and exists
 # there (the sweep found 89 such paths; 25 of them were neither listed nor shipped and were added, which took the list from 72 to 97). The sweep is not a shipped script.
 # v1.0.1 (origin commit 747c38a): the census now runs that raw-text sweep at every release. It found 94 cited paths that exist at
 # the origin (82 files, 12 folders) and named 3 neither shipped nor listed: outputs/README.md (missed by the v1.0.0 sweep) and two
-# paths of the 11 lines the origin added to ops/10-command-loop.md. Those are the last 3 lines above; the list now holds 100.
+# paths of the 11 lines the origin added to ops/10-command-loop.md. Those are the rows outputs/README.md, hooks/project_untracked_notice.py and outputs/closeout-untracked-outputs-20261130/; the list then held 100.
 # v1.0.2 (origin commit 15c114a): the census found 100 cited paths that exist at the origin (87 files, 13 folders); 13 were neither
-# shipped nor listed (9 by the strict pass, 3 only by the raw-text sweep, 1 by hand) and were added, the last 13 lines of the list above; the list now holds 113.
+# shipped nor listed (9 by the strict pass, 3 only by the raw-text sweep, 1 by hand) and were added, the 13 rows from ops/worker.md through outputs/node-principle-20261203/; the list now holds 113.
 # The outputs/README.md row from v1.0.1 is still listed. The strict pass does not index the origin's rules/ folder, so it reports a
 # cited rules/ file as "exists nowhere"; the one such file found here (an intake rule) was listed by hand.

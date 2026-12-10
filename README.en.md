@@ -86,7 +86,7 @@ Read the AGENTS.md at https://github.com/WizerdBaChe/bache-agent-system-seed-kit
 
 Then open a **new** conversation: rules load when a conversation starts.
 
-**What an install needs: nothing to install.** No Python, no API key, no online service, and installing runs no program from this repo (your agent only has to get the files onto your machine: by cloning the release tag if git is there, otherwise by downloading the release zip). Python 3.10 or newer is needed only for the optional checks (next section; `AGENTS.md` tells an agent they are optional) or to regenerate the images.
+**What an install needs: nothing to install.** No Python, no API key, no online service, and installing runs no program from this repo (your agent only has to get the files onto your machine: by cloning the v1.0.2 release tag if git is there, otherwise by downloading the release zip). Python 3.10 or newer is needed only for the optional checks (next section; `AGENTS.md` tells an agent they are optional) or to regenerate the images.
 
 **How to undo:** two actions. Delete `bache-seed/` in your config home; in `CLAUDE.md`, delete the managed block: everything from the line holding `bache-seed:begin` to the line holding `bache-seed:end`, both lines included (three lines in a normal install), together with the empty line the install put before it. The preference lines are yours to keep or delete. Undo was drilled once: a small model removed the seed using only the seed's own text, and `verify/seedkit.py check-undo` passed afterwards (D4 in [`verify/drill_run.txt`](verify/drill_run.txt)).
 
@@ -172,7 +172,7 @@ This is the author's own design; here is plainly what it does and does not guara
 - **No project-level install in this version.** Someone who already runs a mature rule set should read it, not install it.
 - **The threat model is a careless agent, not a hostile one:** the install record is unsigned, and the checks catch steps done wrongly but not deliberate evasion. The install checker can tell "no existing file was touched" only when it is given a snapshot taken before the install.
 - **The checks ran on one machine:** Windows 11 with Python 3.12.7. On a machine where a folder link cannot be created, check K7 prints `UNDT` (could not decide), which is not a pass.
-- **The rules in `seed/` are condensed rewrites of the originals, not byte copies:** rewritten by the author's agent, with no line-by-line check against the originals, they may have lost nuance; the full text is in `reference-impl/`.
+- **The rules in `seed/` are condensed rewrites of the originals, not byte copies:** rewritten by the author's agent, with no line-by-line check against the originals, they may have lost nuance; the full text is in `reference-impl/`. **The two layers were cut at different times:** `seed/` condenses the origin as it stood at the v1.0.1 cut (747c38a), `reference-impl/` is the origin at 15c114a; where they differ, the seed is what installs and `reference-impl/` is reading material showing where the author's rules went since.
 
 ## Author
 

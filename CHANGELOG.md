@@ -8,7 +8,9 @@ v1.0.1 (only the version in `seed/SEED-MANIFEST.json` moved).
 - `reference-impl/` is rebuilt from the author's live config at origin commit 15c114a (v1.0.1 held 747c38a):
   seven files, 128,787 B (was 132,051 B). The origin changed in all seven since the last cut. The main
   shifts a reader of the reference will see: rules now bind by exit (what lands, what leaves) and no longer by
-  model tier, so the relaxation levels are gone; a worker role file replaced the coach file in the routing
+  model tier, so the relaxation levels are gone from the entry file, the routing table and the judgment file
+  (the shipped `reference-impl/PHILOSOPHY.md` still carries tier and relaxation wording, around lines 26-34
+  and 214, because the philosophy note was only amended); a worker role file replaced the coach file in the routing
   table; the command loop marks which steps bind and which are a dispatcher's usual order; the judgment file
   moved its worked cases to a reference file; the philosophy note gained a fourteenth belief (node-style:
   pluggable, same-kind replaceable, portable interfaces).

@@ -38,7 +38,7 @@ Start at AGENTS.md. Pin a release tag, not main: v1.0.2, https://github.com/Wize
 
 ## Reference
 
-- [reference-impl/](reference-impl/): seven files of the author's live config, byte copies apart from the declared edits in docs/BUILD-SPEC.md section 9 (CLAUDE.md, PHILOSOPHY.md, ops/OPS.md, ops/00-maintenance-core.md, ops/10-command-loop.md, ops/20-dispatch.md, ops/30-judgment.md); read-only, never installed
+- [reference-impl/](reference-impl/): seven files of the author's config as of origin commit 15c114a (the seed/ text condenses the origin as of the v1.0.1 cut, 747c38a; where they differ the seed installs), byte copies apart from the declared edits in docs/BUILD-SPEC.md section 9 (CLAUDE.md, PHILOSOPHY.md, ops/OPS.md, ops/00-maintenance-core.md, ops/10-command-loop.md, ops/20-dispatch.md, ops/30-judgment.md); read-only, never installed
 - [verify/unshipped_paths.txt](verify/unshipped_paths.txt): origin paths those files cite that this repo does not ship, with a reason class
 
 ## Optional

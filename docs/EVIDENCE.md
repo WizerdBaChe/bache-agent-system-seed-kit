@@ -44,7 +44,10 @@ does not restate them.
 `reference-impl/` is the origin: seven files copied byte for byte and then changed only by the declared edits of
 `docs/BUILD-SPEC.md` section 9. Each seed file below is a condensed rewrite, not a copy. The condensation was done by
 the author's agent; no check compares a seed rule with its origin line by line, and no such review is on record, so a
-seed rule may have lost nuance. Read the origin file when a seed rule looks thin.
+seed rule may have lost nuance. Read the origin file when a seed rule looks thin. The two layers were cut at
+different times: the seed condenses the origin as of the v1.0.1 cut (747c38a), while `reference-impl/` is the
+origin at 15c114a, so the origin file can now show a different rule model than the seed rule it condensed (for
+example rules bound by exit rather than by model tier); the seed is what installs, the origin file is reading material.
 
 | seed file | condenses |
 |---|---|

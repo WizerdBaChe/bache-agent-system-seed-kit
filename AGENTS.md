@@ -24,7 +24,9 @@
   author's system that do not ship here. The list is `verify/unshipped_paths.txt`, each path with a reason class.
   `seed/ops/*` and `seed/core.md` are condensed rewrites of the origin files, not byte copies; the condensation was
   done by the author's agent, no check compares it with the origin line by line, and it may have lost nuance.
-  `reference-impl/` is the full text.
+  `reference-impl/` is the full text. The two layers were cut at different times: `seed/` condenses the origin as
+  of the v1.0.1 cut (747c38a), `reference-impl/` is the origin at 15c114a; where they differ the seed is what
+  installs, and `reference-impl/` shows where the author's rules went since (read it, never install from it).
 - **Threat model:** a careful or careless installing agent, not a hostile one. `install-record.json` is unsigned, and
   a file that matches its manifest hash proves only that it was copied, not who copied it.
 - **API keys:** none. Nothing in this repository reads or needs a key or an account.

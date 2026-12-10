@@ -66,11 +66,11 @@ What an install produces in the config home (the folder holding the user's `CLAU
    (`BEGIN`, `verify/seedkit.py:37`), the last is exactly `<!-- bache-seed:end -->` (`END`, `:38`), and the middle
    line is `@bache-seed/core.md` (`IMPORT_LINE`, `:40`). In inline mode the middle line is replaced by one opening line
    that says the seed files are in the `bache-seed` folder beside the instruction file (`INLINE_NOTE`,
-   `verify/seedkit.py:276`), an empty line, and the text of `core.md`, so the block is longer than three lines. An
+   `verify/seedkit.py:277`), an empty line, and the text of `core.md`, so the block is longer than three lines. An
    instruction file that does not exist is created. The bytes before the appended text are unchanged.
 4. **Nothing else is touched:** no settings file, no hook, no existing file other than the append of items 2 and 3,
    nothing outside `bache-seed/` and the instruction file.
-5. **The record** `bache-seed/install-record.json` has these keys (`RECORD_KEYS`, `verify/seedkit.py:66-68`):
+5. **The record** `bache-seed/install-record.json` has these keys (`RECORD_KEYS`, `verify/seedkit.py:67-69`):
    `kit`, `version`, `installed`, `config_home`, `resolved_by`, `mode`, `instruction_file`,
    `instruction_file_existed`, `answers`, `answered_by`, `left_out`, `conflicts`, `files`, `owner_modified`,
    `uninstall`. `mode` is `import` or `inline`; `answered_by` maps each question id to `probe`, `owner` or `default`;
@@ -118,7 +118,7 @@ on a missing record or an unknown hash. Which of these a script can read off a f
   for every option, and its default option is marked `建議` (zh-TW) and `recommended` (en).
 - The template and the questions name the same slots: every `{{id}}` in `owner-zone.template.md` is a question id or
   `install_date`, and each question id appears in the template exactly once. Rendering the default answers leaves no
-  slot and exactly one managed block. All of this is `check_questions`, `verify/seedkit.py:157` (control K3); the recommended mark is the exact
+  slot and exactly one managed block. All of this is `check_questions`, `verify/seedkit.py:158` (control K3); the recommended mark is the exact
 ending `（建議）` / `(recommended)` on the default option's labels and on no other option.
 
 ## 6. Budgets (`verify/seedkit.py:44-46`, control K4)
