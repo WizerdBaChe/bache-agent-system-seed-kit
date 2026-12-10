@@ -1,7 +1,7 @@
 Fresh-clone run of the controls under an empty home, 2026-12-10 (Windows 11, git 2.55.0), for v1.0.2
 
 What was done:
-  git clone <this repo> <scratch>/clone                    clone HEAD c9d8a24 (branch main)
+  git clone <this repo> <scratch>/clone                    clone HEAD 753adb2 (branch main)
   HOME, USERPROFILE -> <scratch>/home (a new empty folder); CLAUDE_CONFIG_DIR -> <scratch>/home/.claude (absent)
   <python by absolute path> -X utf8 verify/run_controls.py <scratch>/work        (run from the clone)
 
