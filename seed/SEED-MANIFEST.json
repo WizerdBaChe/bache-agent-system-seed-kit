@@ -1,6 +1,6 @@
 {
   "kit": "bache-agent-system-seed-kit",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "files": {
     "core.md": {
       "sha256": "37fe211be888c001c5c6a081c6905f0f81297c524e3c1929d3389e0475893419",

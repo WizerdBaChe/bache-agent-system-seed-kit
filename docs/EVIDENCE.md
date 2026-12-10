@@ -2,7 +2,8 @@
 
 What this release measured, where each seed file comes from, which rules code enforces and which only an agent
 reading them carries, and what is not claimed. Line numbers refer to `verify/seedkit.py` and `verify/run_controls.py`
-of v1.0.1 and are refreshed at every release.
+of v1.0.2 (both files are unchanged since v1.0.1) and are refreshed at every release. The agent drills and the load
+measurement below were taken on v1.0.1; the 12 seed files are byte-identical in v1.0.2, so they were not repeated.
 
 ## Measured in this release
 
@@ -16,7 +17,7 @@ line prints both asserted values:
 | K2 no machine path or tooling cite | 0 hits | 12 hits (12 planted lines: a drive path, `~/x` after a space, `=` and `[`, `$HOME`, `$USERPROFILE`, `%HOME%`, `%USERPROFILE%`, `$env:USERPROFILE`, `/mnt/c/x` and a bare `/mnt/c`, a tooling cite) |
 | K3 questions a beginner can answer | 0 failures; 3 asked of max 3 | 27 of 27 planted defects caught by their own code (per asked question: default gone, mark removed, mark negated, a second option marked; one question too many, caught by the count limit alone; a slot without a question, a slot twice; a duplicate id, an unknown mode, a probe without text, no `changes`, no default, one option left, wording and a label missing per language, a slot inside an option line, a free-text line without `{value}`) |
 | K4 size budgets | 0 over: `core.md` 6,216 B / 104 lines, largest `ops/` file 6,400 B (`ops/30-judgment.md`), seed total 52,411 B in 12 files, against 8,192 B / 200 lines, 8,192 B and 65,536 B | 4 of 4 limits caught alone by their own code (core bytes, core lines, one `ops/` file, seed total) |
-| K5 manifest | 0 mismatches; version 1.0.1 equals the top of `CHANGELOG.md` | 12 of 12 one-byte changes named by file; a change log whose top is 9.9.9 gives `manifest-version`; a removed manifest gives `manifest-missing` |
+| K5 manifest | 0 mismatches; version 1.0.2 equals the top of `CHANGELOG.md` | 12 of 12 one-byte changes named by file; a change log whose top is 9.9.9 gives `manifest-version`; a removed manifest gives `manifest-missing` |
 | K6 install check | empty home, home with existing rules (the owner's language line kept), inline mode: 0+0+0 failures; the inline opening line is the sentence in the seed text | 22 of 22 planted defects caught by their own failure code: one per install failure code (a removed `core.md` gives both `seed-file-missing` and `import-target`; the managed-block code has three mutants, one per branch) |
 | K7 links | the shipped seed walks clean | a junction inside a seed copy is refused by name; the outside file is not listed by the lenient walk and stays untouched |
 | K8 undo | Part A8 done literally on a home with rules (owner zone kept, and full removal), on an empty home and on an inline-mode install: 0+0+0+0 failures | 9 of 9 planted defects caught by their own code (folder left, markers left, a bare import line left, an earlier file changed, the old rules rewritten, a stray file, text after the owner zone, text before it, inline `core.md` text left) |
@@ -141,7 +142,7 @@ has to run it.
   the first version anyone can upgrade to.
 - The controls need Python 3.10 or newer by the syntax they use; they ran on 3.12.7 only, so the 3.10 floor is not
   measured.
-- No project-scope install in v1.0.1. An owner with a mature rule set should read the seed, not install it.
+- No project-scope install in v1.0.2. An owner with a mature rule set should read the seed, not install it.
 - Threat model: a careful or careless installing agent, not a hostile one. `install-record.json` is unsigned, and
   `check-install` is a screen: an agent that skips it is not stopped.
 - `seed/ops/*` and `seed/core.md` are condensed rewrites of the origin files and may have lost nuance;

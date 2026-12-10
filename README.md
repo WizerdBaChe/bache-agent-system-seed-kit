@@ -14,7 +14,7 @@
 
 [安裝](#安裝) · [安裝流程](#安裝流程) · [限制](#限制) · [開發者文件](docs/DEVELOPER.md) · [給 agent 的入口](AGENTS.md) · [版本紀錄](CHANGELOG.md)
 
-<img src="docs/assets/hero.png" alt="左側是新手對 agent 說的一句話（請讀這個 repo 的 v1.0.1 版 AGENTS.md，照 SETUP-AND-UPGRADE.md 的 Part B 安裝）和一個空的設定資料夾；右側是安裝後多出來的東西：bache-seed 資料夾與它的檔案樹（core.md、ops 資料夾裡五個檔案、questions.json 等，另有 install-record.json），以及附加在 CLAUDE.md 末尾的兩段：一段是五行預設偏好（你的區），一段是三行管理區塊，中間那行是 @bache-seed/core.md。" width="960">
+<img src="docs/assets/hero.png" alt="左側是新手對 agent 說的一句話（請讀這個 repo 的 v1.0.2 版 AGENTS.md，照 SETUP-AND-UPGRADE.md 的 Part B 安裝）和一個空的設定資料夾；右側是安裝後多出來的東西：bache-seed 資料夾與它的檔案樹（core.md、ops 資料夾裡五個檔案、questions.json 等，另有 install-record.json），以及附加在 CLAUDE.md 末尾的兩段：一段是五行預設偏好（你的區），一段是三行管理區塊，中間那行是 @bache-seed/core.md。" width="960">
 
 <sub>圖由 <code>docs/assets/build_assets.py</code> 讀本 repo 的 <code>seed/</code> 檔案產生：檔案樹來自 <code>SEED-MANIFEST.json</code>，偏好行是 <code>questions.json</code> 的預設答案，兩段文字來自 <code>owner-zone.template.md</code>。圖內說明文字為繁體中文，檔名與規則文字保持原樣（英文）。</sub>
 
@@ -81,7 +81,7 @@
 把下面這段貼給你的 agent（Claude Code，或其他能讀檔、寫檔的 agent）：
 
 ```text
-請讀 https://github.com/WizerdBaChe/bache-agent-system-seed-kit/tree/v1.0.1 的 AGENTS.md（固定用 v1.0.1 這個版本，不要用 main），再照 seed/SETUP-AND-UPGRADE.md 的 Part B 幫我安裝。先把計畫和問題一起給我看，我說好才寫入。不要改我既有的任何檔案，只能在我的 CLAUDE.md 末尾附加。
+請讀 https://github.com/WizerdBaChe/bache-agent-system-seed-kit/tree/v1.0.2 的 AGENTS.md（固定用 v1.0.2 這個版本，不要用 main），再照 seed/SETUP-AND-UPGRADE.md 的 Part B 幫我安裝。先把計畫和問題一起給我看，我說好才寫入。不要改我既有的任何檔案，只能在我的 CLAUDE.md 末尾附加。
 ```
 
 裝完請開一個**新的**對話：規則在對話開始時才載入。
@@ -127,7 +127,17 @@ flowchart TD
 
 重新產生圖片：在 repo 根目錄執行 `python -X utf8 docs/assets/build_assets.py`。需要 Python 3.10 以上、`playwright` 與它的 chromium（`pip install playwright`，再 `python -m playwright install chromium`），以及 PATH 上的 Node.js（只用標準函式庫，以 Node.js 24 測試）；圖中的字型用產圖那台機器上的字型（三張面板優先用 Noto Sans TC 與 Cascadia Mono，流程圖優先用 Segoe UI 與微軟正黑體），沒有這些字型時字體不同、內容不變。
 
-## 這版有什麼（v1.0.1）
+## 這版有什麼（v1.0.2）
+
+參考資料更新版，沒有新功能，`seed/` 的 12 個檔案跟 v1.0.1 逐位元組相同（只有 `SEED-MANIFEST.json` 裡的版本號變了）。
+
+- **參考資料：** `reference-impl/` 重新取自作者現行設定（來源 commit 15c114a），七個檔案共 128,787 B；規則改成依「落地／外送」兩個出口約束，不再依模型層級，哲學筆記多了第 14 條。`verify/unshipped_paths.txt` 補了 13 條新引用的路徑（共 113 條）。
+- **限制：** `core.md` 與 `ops/*` 是濃縮改寫，這版沒有重新濃縮；與更新後的 `reference-impl/` 有出入時，安裝的是 seed，參考資料是作者現行的寫法。
+- **從 v1.0.1 升級：** 沒有任何 seed 檔案改變，照 `seed/SETUP-AND-UPGRADE.md` 第 C 部分比對雜湊即可。
+
+下面是上一版（v1.0.1）的內容。
+
+### v1.0.1
 
 修正版，沒有新功能。來源是兩份外部閱讀：一位讀者拿 `reference-impl/` 跟自己的規則集逐檔比對，另一位讀者的 agent 逐行核對了 `verify/`。
 

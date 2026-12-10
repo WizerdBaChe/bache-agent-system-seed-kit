@@ -17,7 +17,7 @@ It is "BaChe's personal system; a design to consult, not a standard", in its mos
 Non-goals (each is a decision, not an omission):
 
 - No hooks, tools, skills or memory. Every seed rule is process-only; `seed/GROW.md` says when a rule has earned a guard.
-- No project-scope install in v1.0.1: the seed installs at user level only.
+- No project-scope install in v1.0.2: the seed installs at user level only.
 - No attempt to make an agent obey the rules. The controls check the package and the shape of an install.
 - Not a replacement for a mature rule set. An owner who already has one should read the seed, not install it
   (`seed/SETUP-AND-UPGRADE.md` Part D).
@@ -177,11 +177,12 @@ numbers: `docs/EVIDENCE.md` "Enforcement map".
 
 ## 9. Declared edits in `reference-impl/` (everything else is byte-identical to the origin)
 
-`reference-impl/` holds seven origin files at origin commit 747c38a (`CLAUDE.md`, `PHILOSOPHY.md`, `ops/OPS.md`,
-`ops/00-maintenance-core.md`, `ops/10-command-loop.md`, `ops/20-dispatch.md`, `ops/30-judgment.md`; 132,051 B).
-Between v1.0.0 (origin 2c1acbe) and v1.0.1 the origin changed one of them: 11 lines added to `ops/10-command-loop.md`.
+`reference-impl/` holds seven origin files at origin commit 15c114a (`CLAUDE.md`, `PHILOSOPHY.md`, `ops/OPS.md`,
+`ops/00-maintenance-core.md`, `ops/10-command-loop.md`, `ops/20-dispatch.md`, `ops/30-judgment.md`; 128,787 B).
+Between v1.0.0 (origin 2c1acbe) and v1.0.1 (747c38a) the origin changed one of them: 11 lines added to
+`ops/10-command-loop.md`. Between v1.0.1 and v1.0.2 it changed all seven (297 lines added, 270 removed).
 The maintainer's release script applies exactly these edits and checks that each hit count matches (it did, at
-747c38a); the original strings are held there, not here. `.gitattributes` marks the folder `-text` so no line-ending conversion touches it.
+15c114a); the original strings are held there, not here. `.gitattributes` marks the folder `-text` so no line-ending conversion touches it.
 
 | id | file | what changed | count |
 |---|---|---|---|
@@ -189,12 +190,12 @@ The maintainer's release script applies exactly these edits and checks that each
 | E2 | `PHILOSOPHY.md` | the owner's OS account name inside two migration examples became `<user>` | 2 |
 | E3 | `ops/20-dispatch.md` | an organisation named as the first user of an agent definition became "a research project's build round" (in Chinese) | 1 |
 | E4 | `ops/20-dispatch.md` | the share root in the external-dispatch redline became `<SHARE_ROOT>` | 1 |
-| E5 | `ops/30-judgment.md` | a private folder used as the example string of an invalid-escape warning became a neutral example folder (a drive letter plus `Stuff`; the backslash-capital-S the example needs is kept) | 1 |
-| R1 | all | the owner's notes vault name became `<NOTES_VAULT>` | 2 |
+| E5 | `ops/30-judgment.md` | retired at v1.0.2 (it removed a private folder named in an invalid-escape example; the origin no longer carries that string, so no edit is declared and none applies; v1.0.0 and v1.0.1 carried it with count 1) | 0 |
+| R1 | all | the owner's notes vault name became `<NOTES_VAULT>` | 0 (was 2 at v1.0.1; the origin no longer carries it) |
 | R2 | all | the config home as an absolute path became `<CLAUDE_HOME>` | 3 |
 | R3 | all | the owner's workspace root became `<WORKSPACE>/` | 2 |
 | R4 | all | a pointer into one of the owner's sessions (the word quote-ref followed by an id) became `quote-ref <ref>` | 2 |
-| R5 | all | a short session id after the word session became `session <id>` | 2 |
+| R5 | all | a short session id after the word session became `session <id>` | 1 (was 2 at v1.0.1) |
 
 Left as they are, on purpose: the names of the author's own tools, skills and project folders that the origin files
 cite (the list of cited paths that do not ship is `verify/unshipped_paths.txt`), short commit ids of the author's

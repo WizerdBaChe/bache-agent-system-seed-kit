@@ -51,7 +51,7 @@
 Your user has asked you to install (or study and adapt) this seed of working rules. The human introduction is
 `README.md` (Traditional Chinese; English mirror `README.en.md`); you do not need it. The structure tree and diagrams
 for human builders are in `docs/DEVELOPER.md` (Traditional Chinese); the machine index is `llms.txt`. Pin a release
-tag, never `main`: v1.0.1, https://github.com/WizerdBaChe/bache-agent-system-seed-kit/tree/v1.0.1
+tag, never `main`: v1.0.2, https://github.com/WizerdBaChe/bache-agent-system-seed-kit/tree/v1.0.2
 
 ## Reading order
 
@@ -120,6 +120,6 @@ it is the user's; removing that section too is a full removal.
 - `reference-impl/` is reading material, never installed. It cites tools, hooks and files that do not ship.
 - A user who already runs a mature rule set of their own should read this seed, not install it. Say so instead of
   installing over it.
-- A project-scope install: v1.0.1 has none; the seed is user-level only.
+- A project-scope install: v1.0.2 has none; the seed is user-level only.
 - Any hook, tool or script from `GROW.md`'s later stages: each is entered by an observed need, not added to look
   complete.

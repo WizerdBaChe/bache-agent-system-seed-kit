@@ -1,17 +1,19 @@
-$ python -X utf8 verify/run_controls.py <a-new-empty-dir>      (working tree, 2026-11-30, Windows 11)
-python 3.12.7 on win32; seed version 1.0.1
+$ python -X utf8 verify/run_controls.py <a-new-empty-dir>      (working tree, 2026-12-10, Windows 11)
+python 3.12.7 on win32; seed version 1.0.2
 K1 every cited file is a seed file (backticked name or Markdown link; the file, not the #anchor): good=0 dangling | planted=5 dangling (5 planted) -> ok
 K2 no machine path, no cite of tooling: good=0 hits | planted=12 hits (12 planted lines) -> ok
 K3 a beginner can answer every question (default, marked recommendation, two languages, small batch): good=0 failures; 3 asked of max 3 | planted=27 of 27 planted defects caught -> ok
 K4 size budgets (core bytes, core lines, each ops file, seed total): good=0 over (core.md 6216 B / 104 lines; largest ops file 6400 B (ops/30-judgment.md); seed total 52411 B in 12 files) | planted=4 of 4 limits caught alone by their own code -> ok
-K5 manifest equals the files; version is the change log's top entry: good=0 mismatches, version 1.0.1 | planted=12 of 12 one-byte changes named by file; change log at 9.9.9 -> ['manifest-version']; manifest removed -> ['manifest-missing'] -> ok
+K5 manifest equals the files; version is the change log's top entry: good=0 mismatches, version 1.0.2 | planted=12 of 12 one-byte changes named by file; change log at 9.9.9 -> ['manifest-version']; manifest removed -> ['manifest-missing'] -> ok
 K6 install check: empty home, home with existing rules (owner's language line kept), inline mode: good=0+0+0 failures, owner's line kept=True, inline opening line is the seed's sentence=True | planted=22 of 22 planted defects caught by their own code -> ok
 K7 a linked folder inside the seed is refused by name, never walked into: good=shipped seed walks clean=True | planted=refused=True, link named=True, outside file listed by the lenient walk=False -> ok
 K8 undo as SETUP A8 writes it: home with rules (owner zone kept, and full removal), empty home: good=keep-zone 0 failures + full 0 failures + empty-home 0 failures + inline 0 failures | planted=9 of 9 planted defects caught by their own code -> ok
 controls: 8 of 8 ok, 0 undetermined, 0 failed
 exit=0
 
-Negative check, run the same day on a scratch copy of the repo whose verify/seedkit.py had four checks switched off:
+(The negative check below was run on 2026-11-30 for v1.0.1; verify/seedkit.py and verify/run_controls.py are unchanged in v1.0.2, so it was not repeated.)
+
+Negative check, run on a scratch copy of the repo whose verify/seedkit.py had four checks switched off:
 the question-count limit and the `changes` check of check_questions, the record-mode check of check_install (each
 `if ...:` replaced by `if False:`), and the import-line clause of check_undo (`or IMPORT_LINE in text` removed).
 Output lines of the controls that changed (exit=1):

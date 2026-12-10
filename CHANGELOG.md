@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.0.2 (2026-12-10)
+
+A reference refresh, no new capability and no change to `seed/`: the 12 seed files are byte-identical to
+v1.0.1 (only the version in `seed/SEED-MANIFEST.json` moved).
+
+- `reference-impl/` is rebuilt from the author's live config at origin commit 15c114a (v1.0.1 held 747c38a):
+  seven files, 128,787 B (was 132,051 B). The origin changed in all seven since the last cut. The main
+  shifts a reader of the reference will see: rules now bind by exit (what lands, what leaves) and no longer by
+  model tier, so the relaxation levels are gone; a worker role file replaced the coach file in the routing
+  table; the command loop marks which steps bind and which are a dispatcher's usual order; the judgment file
+  moved its worked cases to a reference file; the philosophy note gained a fourteenth belief (node-style:
+  pluggable, same-kind replaceable, portable interfaces).
+- Declared edit E5 is retired: the origin's `ops/30-judgment.md` no longer names the private folder it removed,
+  so nothing is left to edit there. The hit counts of rules R1 (now 0) and R5 (now 1) changed; the table is in
+  `docs/BUILD-SPEC.md` section 9.
+- `verify/unshipped_paths.txt`: 13 origin paths the refreshed files cite were added (list now 113; the path
+  census finds 0 unlisted, the raw-text sweep 100 cited paths: 87 files, 13 folders).
+- Known limit, stated here so nobody reads more into the refresh: `seed/core.md` and `seed/ops/*` are condensed
+  rewrites and were not re-condensed in this release, so where they differ from the refreshed `reference-impl/`
+  the seed is the text that installs and the reference is the author's current wording.
+- Upgrading from v1.0.1: no seed file changed; compare hashes as Part C says, and only the manifest version
+  differs. The folder name, the marker lines and the record keys are unchanged.
+
 ## v1.0.1 (2026-11-30)
 
 Fixes from two outside reads of v1.0.0 (a reader who compared `reference-impl/` with their own

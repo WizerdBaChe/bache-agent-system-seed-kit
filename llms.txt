@@ -2,7 +2,7 @@
 
 > A text-only starter ("seed") of one person's working-rules system for Claude Code, offered as a reference design to consult, not a standard: one always-loaded core file, five on-demand rule files (hard rules, command loop, dispatch, judgment R1-R8, rule maintenance), install questions with marked defaults, and a setup-and-upgrade rule set that lets an agent install it by hand into the user's config home without touching any existing file. No hook, tool, skill or memory ships; every seed rule is process-only. Includes the author's own full rule files as read-only reference and Python controls (stdlib only) that check the package and the shape of a finished install. Tested on Windows 11 and Python 3.12.
 
-Start at AGENTS.md. Pin a release tag, not main: v1.0.1, https://github.com/WizerdBaChe/bache-agent-system-seed-kit/tree/v1.0.1 (the same tag the README install prompt names). No API key or network is needed. The checks catch a careful or careless installing agent, not a hostile one (docs/EVIDENCE.md "Not claimed"). Code MIT; documentation, rule text and pictures CC BY 4.0.
+Start at AGENTS.md. Pin a release tag, not main: v1.0.2, https://github.com/WizerdBaChe/bache-agent-system-seed-kit/tree/v1.0.2 (the same tag the README install prompt names). No API key or network is needed. The checks catch a careful or careless installing agent, not a hostile one (docs/EVIDENCE.md "Not claimed"). Code MIT; documentation, rule text and pictures CC BY 4.0.
 
 ## Read-only route (no command execution)
 
